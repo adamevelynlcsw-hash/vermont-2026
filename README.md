@@ -32,3 +32,11 @@ Last names, confirmation or loyalty numbers, traveler emails or phone numbers, h
 - `wiki`: exact English Wikipedia article title used for the photo.
 - Food picker: each day has `eat`, a curated list of `{ id, meal, note, top }` pointing at food places, and an optional `eatNote` heads-up. The page builds the town filter from those places. Mark one pick per day `top: true`, and only list places not known to be closed that date.
 - Food places can carry `kind` (`sit`, `quick`, `shop`, `brew`), `order` (what to get) and `fl: true` (a New England name not found in Florida).
+
+## Dinners and NYE tab, and Save to project
+
+- The `dinners` block in the `TRIP` data holds the dinner picks and New Year's Eve options. They come from the project's dinner research, not from the Wanderlog export, so a new export does not change them.
+- Each card has an Add to our picks button. Picks stay in the visitor's browser (`localStorage`).
+- **Save to project** opens a prefilled GitHub issue (label `dinner-picks`) with the picks. The visitor taps Submit. No server is involved and nothing private goes in the note: first name and restaurant names only.
+- **Sync**: in the Vermont Ski Trip project, say "sync". Claude reads open `dinner-picks` issues through the GitHub REST API, adds the picks to the knowledge base, comments on each issue and closes it.
+

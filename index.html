@@ -33,7 +33,7 @@ const TRIP = {
   travelers: [
     { name: "Adam",   from: "Orlando", rides: "Snowboard" },
     { name: "Anna",   from: "Orlando", rides: "Ski" },
-    { name: "Johnny", from: "Orlando", rides: "Ski or board" },
+    { name: "Johnny", from: "Orlando", rides: "Snowboard" },
     { name: "Kaya",   from: "Orlando", rides: "Ski" },
     { name: "Lily",   from: "Orlando", rides: "Ski" },
     { name: "Levi",   from: "Seattle", rides: "Snowboard" },
@@ -92,8 +92,7 @@ const TRIP = {
     days: "Mon Dec 28, Tue Dec 29, Wed Dec 30",
     facts: [
       "Six of us have 3-day P-Days passes. They are tied to each person and cannot be swapped. Pick them up at Pico first thing Monday.",
-      "Johnny buys military tickets at Pico: $69 per peak day, three days.",
-      "Lessons for Anna, Lily and Kaya as needed. Book directly with Pico.",
+      "Johnny has his own military passes for the same three days, so all seven of us are set.",
       "Aim for first chair. Eat lunch at about 11:00 AM or 1:30 PM to miss the rush.",
       "Drive is about 50 to 55 minutes each way on US-4 through Woodstock.",
       "Check newengland511.org the night before each ski day for road conditions."
@@ -102,6 +101,69 @@ const TRIP = {
       "Everyone's gear is reserved at Totem Pole Ski Shop in Ludlow for three days.",
       "Pick up Sun Dec 27 at about 2:00 PM. Day-before pickup is free after 2:00 PM.",
       "Return Wed Dec 30 by about 5:00 PM. Leave Pico by about 4:00 PM."
+    ]
+  },
+
+
+  dinners: {
+    repo: "adamevelynlcsw-hash/vermont-2026",
+    checked: "2026-11-27",
+    intro: "Options for the two dinners out and New Year's Eve, not reservations. Hours were checked Nov 27. None of these has posted holiday-week hours, so call before counting on a night.",
+    picks: [
+      { id: "windsor-station", name: "Windsor Station Restaurant & Barroom", short: "Windsor Station", town: "Windsor", drive: "About 15 min", top: true, tag: "Top pick for the free night",
+        why: "Scratch kitchen in a 1900 train depot. Pasta is made fresh every day.",
+        order: "Pasta alla Norma, chicken and vodka sauce, or baby back ribs for the meat crowd.",
+        open: "Sun 4-8, Wed-Sat 4-9. Closed Mon-Tue and Christmas Day.",
+        book: "Online through the booking link on its own site, or by phone or email (the host returns calls after 3 PM). Groups of 3 or more get a 2-hour table." },
+      { id: "sushi-yoshi", name: "Sushi Yoshi", short: "Sushi Yoshi", town: "Killington", drive: "A short detour off Rte 4 from Pico, about 50 min back to the villa", tag: "Ski-night pick",
+        why: "Japanese hibachi, sushi and tatami rooms, plus craft taps. On the way home from Pico.",
+        order: "Hibachi chicken or steak, or the Fire Dragon or Volcano chef's roll.",
+        open: "Daily 11:30-10. Closed Wednesday.",
+        book: "Phone only, and only for hibachi tables. At least half the party orders hibachi. Books up to 3 months out. 3% card fee." },
+      { id: "carpenter-main", name: "Carpenter & Main", short: "Carpenter & Main", town: "Norwich", drive: "About 35 min", tag: "Splurge night",
+        why: "Chef-driven bistro with fusion touches.",
+        order: "Thai crab cakes with spicy mango, or the miso-glazed salmon.",
+        open: "Wed-Sat 5-9. Sunday is takeout only.",
+        book: "Phone or email, and reservations are strongly recommended. 20% gratuity is added for 6 or more. Entrees $23-39." },
+      { id: "big-fattys", name: "Big Fatty's BBQ", short: "Big Fatty's BBQ", town: "White River Junction", drive: "About 25 min", tag: "Casual and cheap",
+        why: "Long-running local BBQ joint, casual and inexpensive.",
+        order: "Burnt ends, St. Louis ribs, or the Big Feed platter to share.",
+        open: "Wed-Sun 12-8.",
+        book: "No reservations posted. We could not confirm whether it is table or counter service." },
+      { id: "skunk-hollow", name: "Skunk Hollow Tavern", short: "Skunk Hollow Tavern", town: "Hartland Four Corners", drive: "About 15 min", tag: "Local hangout",
+        why: "Family-owned historic tavern and a true local hangout. The dining room is upstairs.",
+        order: "Chicken Carlos, or the satay of the day.",
+        open: "Wed-Sat from 5. Closed Sunday.",
+        book: "Phone only. It is small and walk-ins get turned away. Entrees $17-32." }
+    ],
+    nights: [
+      "Sat Dec 26: all five",
+      "Sun Dec 27: Windsor Station, Big Fatty's, Sushi Yoshi",
+      "Mon Dec 28 and Tue Dec 29: Sushi Yoshi only",
+      "Wed Dec 30: Windsor Station, Carpenter & Main, Big Fatty's, Skunk Hollow (Sushi Yoshi is closed)",
+      "Thu Dec 31: all five, but none has posted a New Year's Eve menu or hours"
+    ],
+    nye: [
+      { id: "nye-vins-richardsons", name: "VINS Forest of Lights, then Richardson's Tavern", short: "VINS Forest of Lights, then Richardson's Tavern", top: true, tag: "Top pick", drive: "Quechee about 30 min, then about 15 more to Woodstock",
+        what: "Walk the lit forest trails at the raptor center (entry at 4:30 or 5:30, closes at 7), then a four-course prix fixe at the Woodstock Inn's tavern. Seatings 5:30-9:30, adults only.",
+        cost: "VINS $15 per adult. Dinner $185++ per person, about $1,295 for 7 before tax, service and drinks. Wine pairing $90++.",
+        status: "Both confirmed for Dec 31, 2026.",
+        book: "VINS: timed tickets online, non-refundable. Richardson's: reservations required, by the inn's holiday dining phone line or email. No online booking yet." },
+      { id: "nye-killington", name: "Killington New Year's Eve fireworks", short: "Killington NYE fireworks", tag: "Free", drive: "About 50 min",
+        what: "Free resort party at the K-1 base: live music, a groomer parade, and fireworks right after.",
+        cost: "Free in past years.",
+        status: "On Killington's 2026 events calendar. Times are not posted yet (past years: parade at 5 PM).",
+        book: "No tickets in past years. Pair it with Sushi Yoshi after, since it is open Thursdays." },
+      { id: "nye-close", name: "Keep it close", short: "Keep it close", tag: "Easy", drive: "About 15 min",
+        what: "A regular dinner at Windsor Station or Skunk Hollow, then a toast back at the resort.",
+        cost: "Regular menu prices.",
+        status: "Both are normally open Thursdays. No New Year's Eve menu posted.",
+        book: "Call early." }
+    ],
+    extras: [
+      "Cheaper version of the top pick: the Woodstock Inn's Red Rooster serves its regular menu 5-9:30 on New Year's Eve, all ages, with the bar open until 12:30.",
+      "Daytime bonus: the VINS Nature Center has live raptors and is open daily 10-4, so the group could go in the afternoon and stay for the lights.",
+      "Watch list, nothing posted for 2026 yet: the Woolen Mill Comedy Club's New Year's Eve show and party in Bridgewater (8 PM to 1 AM in past years), the Quechee Inn's New Year's Eve dinner (sold as a two-night package), and Public House in Quechee (ran a special dinner in 2025)."
     ]
   },
 
@@ -164,8 +226,7 @@ const TRIP = {
     ],
     items: [
       { time: "Early", status: "confirmed", text: "Drive to Pico Mountain, about 50 to 55 minutes on US-4 through Woodstock. Aim for first chair.", p: "pico" },
-      { status: "confirmed", text: "Pick up the six P-Days passes. Johnny buys his military ticket." },
-      { status: "optional", text: "Lessons for Anna, Lily and Kaya as needed, booked directly with Pico." },
+      { status: "confirmed", text: "Pick up all seven passes, including Johnny's military passes." },
       { time: "11:00 AM or 1:30 PM", status: "optional", text: "Lunch on either side of the noon rush." },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
@@ -651,6 +712,21 @@ details.hrs td{padding:1px 12px 1px 0;vertical-align:top}
 .openon{font-size:15px;font-weight:600}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:10px}
 footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:var(--mute)}
+/* dinners */
+.picks-box{background:#fff;border:1.5px solid var(--spruce);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.picks-box h3{margin:0 0 4px}
+.picks-box ul{margin:4px 0 10px;padding-left:20px}
+.picks-box .none{color:var(--mute);margin:4px 0 10px}
+.picks-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picks-row input{border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:16px;min-width:0;flex:1 1 150px}
+.btn{display:inline-block;border:1.5px solid var(--spruce);background:var(--spruce);color:#fff;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;font-family:var(--body)}
+.btn.alt{background:#fff;color:var(--spruce)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.picknote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.chip.pick{align-self:flex-start;margin-top:6px}
+.dn-extra{margin:0 0 10px;font-size:15.5px}
+details.nights{margin:0 0 14px;font-size:15.5px}
+details.nights summary{cursor:pointer;font-weight:600;color:var(--spruce)}
 </style>
 </head>
 <body>
@@ -676,6 +752,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:va
       <button role="tab" data-tab="days" aria-selected="false">Day by day</button>
       <button role="tab" data-tab="travel" aria-selected="false">Flights and cars</button>
       <button role="tab" data-tab="ski" aria-selected="false">Skiing</button>
+      <button role="tab" data-tab="dinners" aria-selected="false">Dinners and NYE</button>
       <button role="tab" data-tab="explore" aria-selected="false">Things to do and eat</button>
     </div>
     <form class="search" role="search" onsubmit="return false">
@@ -690,6 +767,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:va
   <section id="days" hidden></section>
   <section id="travel" hidden></section>
   <section id="ski" hidden></section>
+  <section id="dinners" hidden></section>
   <section id="explore" hidden></section>
   <section id="results" hidden aria-live="polite"></section>
 </main>
@@ -849,6 +927,94 @@ function renderSki(){
     <div class="cards">${opts.map(card).join("")}</div>`;
 }
 
+/* ---------- dinners and New Year's Eve ---------- */
+const DN = TRIP.dinners;
+const PK_KEY = "vt26-dinner-picks";
+let PICKS = { dinners: [], nye: "", who: "" };
+try{ const sv = JSON.parse(localStorage.getItem(PK_KEY)||"null"); if(sv && Array.isArray(sv.dinners)) PICKS = Object.assign(PICKS, sv); }catch(e){}
+function storePicks(){ try{ localStorage.setItem(PK_KEY, JSON.stringify(PICKS)); }catch(e){} }
+const dnById = id => DN.picks.concat(DN.nye).find(x=>x.id===id);
+const dnName = id => { const x=dnById(id); return x ? x.short : id; };
+const lookDn = x => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((x.short||x.name)+" "+(x.town||"Woodstock VT"));
+function picksText(){
+  const who=(PICKS.who||"").trim()||"a traveler";
+  const out=["Dinner picks from "+who,
+    "Dinners out: "+(PICKS.dinners.length?PICKS.dinners.map(dnName).join("; "):"none picked"),
+    "New Year's Eve: "+(PICKS.nye?dnName(PICKS.nye):"none picked"),
+    "Ids: "+(PICKS.dinners.concat(PICKS.nye?[PICKS.nye]:[]).join(", ")||"none"),
+    "",
+    "Sent from the Vermont ski week site. Adam syncs these into the trip project."];
+  return out.join("\n");
+}
+function issueUrl(){
+  const who=(PICKS.who||"").trim()||"a traveler";
+  return "https://github.com/"+DN.repo+"/issues/new?labels="+encodeURIComponent("dinner-picks")+"&title="+encodeURIComponent("Dinner picks: "+who)+"&body="+encodeURIComponent(picksText());
+}
+function picksBox(){
+  return `<div class="picks-box" role="region" aria-label="Our dinner picks"><h3>Our dinner picks</h3>
+    <div class="picks-list"></div>
+    <div class="picks-row"><input class="pk-who" type="text" maxlength="30" placeholder="Your first name" aria-label="Your first name" autocomplete="given-name">
+      <a class="btn pk-save" target="_blank" rel="noopener" aria-disabled="true" role="button">Save to project</a>
+      <button type="button" class="btn alt pk-copy">Copy picks</button></div>
+    <p class="picknote">Save to project opens a note on GitHub with your picks. Tap Submit there and Adam syncs it into the trip project. Your picks stay on this phone either way.</p></div>`;
+}
+function paintPicks(){
+  document.querySelectorAll(".pick").forEach(b=>{
+    const id=b.dataset.pick, on=b.dataset.kind==="nye"?PICKS.nye===id:PICKS.dinners.includes(id);
+    b.setAttribute("aria-pressed",String(on));
+    b.textContent=on?"In our picks":(b.dataset.kind==="nye"?"Pick for New Year's Eve":"Add to our picks");
+  });
+  const any=PICKS.dinners.length||PICKS.nye;
+  document.querySelectorAll(".picks-box").forEach(box=>{
+    box.querySelector(".picks-list").innerHTML=any
+      ? `<ul>${PICKS.dinners.map(id=>`<li>${esc(dnName(id))}</li>`).join("")}${PICKS.nye?`<li><b>New Year's Eve:</b> ${esc(dnName(PICKS.nye))}</li>`:""}</ul>`
+      : `<p class="none">Nothing picked yet. Tap Add to our picks on any dinner below.</p>`;
+    const who=box.querySelector(".pk-who"); if(document.activeElement!==who) who.value=PICKS.who||"";
+    const sv=box.querySelector(".pk-save");
+    if(any){ sv.href=issueUrl(); sv.setAttribute("aria-disabled","false"); } else { sv.removeAttribute("href"); sv.setAttribute("aria-disabled","true"); }
+  });
+}
+function dinnerCard(x,kind){
+  const nye=kind==="nye";
+  return `<article class="card" id="dn-${x.id}"><div class="ph none"></div><div class="in">
+    <div class="tags">${x.top?'<span class="tag top">Top pick</span>':""}${x.tag&&!x.top?`<span class="tag">${esc(x.tag)}</span>`:""}${x.town?`<span class="tag">${esc(x.town)}</span>`:""}<span class="tag">${esc(x.drive)}</span></div>
+    <h4>${esc(x.name)}</h4>
+    ${nye?`<p>${esc(x.what)}</p><p><b>Cost:</b> ${esc(x.cost)}</p><p><b>Status:</b> ${esc(x.status)}</p><p><b>How to book:</b> ${esc(x.book)}</p>`
+         :`<p>${esc(x.why)}</p><p class="order"><b>Order:</b> ${esc(x.order)}</p><p><b>Open:</b> ${esc(x.open)}</p><p><b>How to book:</b> ${esc(x.book)}</p>`}
+    <button type="button" class="chip pick" data-pick="${x.id}" data-kind="${kind}" aria-pressed="false">Add to our picks</button>
+    <div class="acts">${x.town?`<a href="${lookDn(x)}" target="_blank" rel="noopener">Directions and menu</a>`:`<a href="${lookDn(x)}" target="_blank" rel="noopener">Look it up</a>`}</div></div></article>`;
+}
+function renderDinners(){
+  $("#dinners").innerHTML=`<h2>Dinners and New Year's Eve</h2><p class="lede">${esc(DN.intro)}</p>
+    ${picksBox()}
+    <h3>Dinners out: ${DN.picks.length} picks</h3>
+    <details class="nights"><summary>Which nights work</summary><ul class="plain">${DN.nights.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>
+    <div class="cards">${DN.picks.map(x=>dinnerCard(x,"dinner")).join("")}</div>
+    <h3 id="nye">New Year's Eve, Thu Dec 31: ${DN.nye.length} options</h3>
+    <div class="cards">${DN.nye.map(x=>dinnerCard(x,"nye")).join("")}</div>
+    <h3>Also worth knowing</h3>${DN.extras.map(t=>`<p class="dn-extra">${esc(t)}</p>`).join("")}
+    ${picksBox()}`;
+  paintPicks();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".pick");
+  if(b){ const id=b.dataset.pick;
+    if(b.dataset.kind==="nye") PICKS.nye = PICKS.nye===id ? "" : id;
+    else PICKS.dinners = PICKS.dinners.includes(id) ? PICKS.dinners.filter(x=>x!==id) : PICKS.dinners.concat(id);
+    storePicks(); paintPicks(); return; }
+  const c=e.target.closest(".pk-copy");
+  if(c){ const t=picksText(), done=()=>{ c.textContent="Copied"; setTimeout(()=>{c.textContent="Copy picks";},1800); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{}); }
+    else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(x){} ta.remove(); } }
+});
+document.addEventListener("input",e=>{
+  if(!e.target.classList.contains("pk-who")) return;
+  PICKS.who=e.target.value; storePicks();
+  document.querySelectorAll(".pk-who").forEach(i=>{ if(i!==e.target) i.value=PICKS.who; });
+  const any=PICKS.dinners.length||PICKS.nye;
+  document.querySelectorAll(".pk-save").forEach(a=>{ if(any) a.href=issueUrl(); });
+});
+
 /* ---------- explore ---------- */
 const state={type:"all",src:"all",area:"all",day:""};
 function card(p,day){
@@ -898,8 +1064,10 @@ function buildIndex(){
   TRIP.days.forEach(d=>d.items.forEach(i=>INDEX.push({kind:"Itinerary",cls:"plan",title:short(d.date)+": "+d.title,sub:(i.time?i.time+". ":"")+i.text,text:[nice(d.date),d.title,i.time,i.text,i.warn,STATUS[i.status]].join(" "),go:"days:day-"+d.date})));
   TRIP.flights.forEach(f=>INDEX.push({kind:"Flight",cls:"plan",title:f.legs.map(l=>l.code).join(" + ")+", "+f.group,sub:f.dir+". "+f.legs.map(l=>l.from+" "+l.dep+" to "+l.to+" "+l.arr).join("; "),text:["flight flights plane airport airline",f.group,f.who,f.dir,nice(f.date),f.legs.map(l=>Object.values(l).join(" ")).join(" ")].join(" "),go:"travel"}));
   INDEX.push({kind:"Rental cars",cls:"plan",title:TRIP.cars.company,sub:"Pick up "+TRIP.cars.pickup+". Return "+TRIP.cars.dropoff+".",text:["rental car cars suv pickup truck budget",TRIP.cars.address,TRIP.cars.vehicles.join(" "),TRIP.cars.drive].join(" "),go:"travel"});
-  INDEX.push({kind:"Skiing",cls:"plan",title:"Ski plan, passes, lessons and rental gear",sub:TRIP.ski.days,text:["ski skiing snowboard lift ticket tickets pass passes lesson lessons rental rentals gear helmet",TRIP.ski.facts.join(" "),TRIP.ski.rentals.join(" ")].join(" "),go:"ski"});
+  INDEX.push({kind:"Skiing",cls:"plan",title:"Ski plan, passes and rental gear",sub:TRIP.ski.days,text:["ski skiing snowboard lift ticket tickets pass passes rental rentals gear helmet",TRIP.ski.facts.join(" "),TRIP.ski.rentals.join(" ")].join(" "),go:"ski"});
   INDEX.push({kind:"Villa",cls:"plan",title:TRIP.lodging.name,sub:TRIP.lodging.address,text:["hotel villa resort lodging stay check in check out pool kitchen",TRIP.lodging.details.join(" "),TRIP.lodging.checkin,TRIP.lodging.checkout].join(" "),go:"travel:stay"});
+  DN.picks.forEach(x=>INDEX.push({kind:"Dinner idea",cls:"extra",title:x.name,sub:[x.town,x.drive].join(", "),text:[x.name,x.town,x.why,x.order,x.open,x.book,"dinner restaurant eat out"].join(" "),go:"dinners:dn-"+x.id}));
+  DN.nye.forEach(x=>INDEX.push({kind:"New Year's Eve idea",cls:"extra",title:x.name,sub:x.drive,text:[x.name,x.what,x.cost,x.status,x.book,"new years eve nye dinner fireworks"].join(" "),go:"dinners:dn-"+x.id}));
   INDEX.forEach(e=>{e.hay=e.text.toLowerCase();e.t=e.title.toLowerCase();});
 }
 function runSearch(){
@@ -952,8 +1120,8 @@ async function loadPhotos(){
 (function(){ const h=$(".hero"); for(let i=0;i<14;i++){ const f=document.createElement("span"); f.className="flake"; f.style.left=(Math.random()*100)+"%"; f.style.animationDuration=(6+Math.random()*7)+"s"; f.style.animationDelay=(-Math.random()*10)+"s"; h.appendChild(f);} })();
 
 /* ---------- go ---------- */
-renderHome(); renderDays(); renderTravel(); renderSki(); renderExplore(); buildIndex();
-$("#foot").textContent="Plan last updated "+nice(TRIP.updated)+", "+d0(TRIP.updated).getFullYear()+", from the "+TRIP.source+". The live plan is in Wanderlog; this page is the easy-to-read copy.";
+renderHome(); renderDays(); renderTravel(); renderSki(); renderDinners(); renderExplore(); buildIndex();
+$("#foot").textContent="Plan last updated "+nice(TRIP.updated)+", "+d0(TRIP.updated).getFullYear()+", from the "+TRIP.source+". The live plan is in Wanderlog; this page is the easy-to-read copy. Dinner options checked "+nice(DN.checked)+".";
 loadPhotos();
 window.__TRIP_TEST__={INDEX,runSearch,show,state,renderExplore,hoursOn,eatBlock};
 })();
