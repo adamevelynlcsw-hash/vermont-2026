@@ -9,6 +9,7 @@ Live site: https://adamevelynlcsw-hash.github.io/vermont-2026/
 - Everything is in `index.html`. No build step.
 - All trip content sits in the `TRIP` data block at the top of the file (`<script id="trip-data">`). Design and code are below it.
 - Photos are Wikipedia lead images, fetched by each visitor's browser and linked back to their article. Restaurants have no photo; their card links to Google Maps for photos and menus.
+- The Pico snow panel (top of Home and Skiing) pulls weather-model snowfall, snow depth and temperatures from Open-Meteo in each visitor's browser, cached for an hour. Settings are in `TRIP.snow`.
 - The page asks search engines not to index it (`noindex`). A public repo is still public, so keep private details out.
 
 ## Updating from a new Wanderlog export

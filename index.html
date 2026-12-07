@@ -565,6 +565,15 @@ const TRIP = {
       blurb: "Why go: free tastings of farm cheddar and four grades of maple syrup at a working hill farm. The road in is steep and unpaved, so go in daylight and good weather. Check hours." }
   ],
 
+  snow: {
+    name: "Pico Mountain",
+    lat: 43.6614, lon: -72.8431, elevation_m: 1209,
+    elevation_label: "summit, 3,967 ft",
+    report: "https://www.picomountain.com/the-mountain/conditions-weather",
+    nws: "https://forecast.weather.gov/MapClick.php?lat=43.6614&lon=-72.8431",
+    ski_days: ["2026-12-28","2026-12-29","2026-12-30"]
+  },
+
   links: [
     { label: "Road conditions (New England 511)", url: "https://newengland511.org/" },
     { label: "Pico Mountain conditions", url: "https://www.picomountain.com/the-mountain/conditions-weather" },
@@ -711,6 +720,29 @@ details.hrs table{border-collapse:collapse;margin-top:4px}
 details.hrs td{padding:1px 12px 1px 0;vertical-align:top}
 .openon{font-size:15px;font-weight:600}
 .empty{padding:26px 16px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:10px}
+/* snow tracker */
+.snow{background:linear-gradient(180deg,#e7f1f6,#fff 70%);border:1px solid #bcd3de}
+.snow-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.snow-top h3{margin:0}
+.snow-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.snow-stats div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.snow-stats b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--spruce)}
+.snow-stats span{font-size:13.5px;color:var(--mute);line-height:1.25;display:block;margin-top:3px}
+.strip{display:flex;gap:4px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.sd{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;gap:2px;scroll-snap-align:start;border-radius:8px;padding:4px 0 6px;border:2px solid transparent}
+.sd.past{opacity:.55}
+.sd.today{border-color:var(--spruce2);background:#fff}
+.sd.skiday{background:#e3f4e9;border-color:var(--green)}
+.sd .amt{font-size:12.5px;font-weight:600;height:16px;color:var(--spruce)}
+.sd .col{height:84px;width:22px;display:flex;align-items:flex-end;background:#eef3f5;border-radius:4px;overflow:hidden}
+.sd .fill{width:100%;background:#5b9fd6;border-radius:4px 4px 0 0}
+.sd .rain{font-size:11px;font-weight:600;color:#9a5b00;height:14px}
+.sd .dl{font-family:var(--display);font-weight:600;font-size:15px;line-height:1}
+.sd .dn{font-size:11.5px;color:var(--mute);line-height:1}
+.sd .tmp{font-size:12px;line-height:1.15;text-align:center}
+.snow-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);margin:2px 0 0;padding:0;list-style:none}
+.snow-key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.snow-msg{font-size:15px;margin:6px 0 0}
 footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:var(--mute)}
 /* dinners */
 .picks-box{background:#fff;border:1.5px solid var(--spruce);border-radius:10px;padding:12px 14px;margin:0 0 16px}
@@ -826,6 +858,7 @@ function renderHome(){
   else { const day=TRIP.days.find(d=>d.date===t); lead=`<p class="small" style="margin:0">Today</p><h3 style="margin:0 0 6px">${esc(nice(t))}: ${esc(day?day.title:"")}</h3><button class="linkbtn" data-go="days:day-${t}">See today's plan</button>`; }
   const L=TRIP.lodging;
   $("#home").innerHTML=`
+    ${snowBox()}
     <div class="grid2">
       <div class="panel">${lead}</div>
       <div class="panel"><h3>Where we're staying</h3>
@@ -917,6 +950,7 @@ function renderSki(){
   const S=TRIP.ski, pico=P[S.mountain], totem=P.totem;
   const opts=TRIP.places.filter(p=>p.type==="ski"&&p.id!=="pico"&&p.id!=="totem");
   $("#ski").innerHTML=`<h2>Skiing</h2><p class="lede">Three days at Pico Mountain: ${esc(S.days)}.</p>
+    ${snowBox()}
     <div class="grid2">
       <div class="panel"><h3>${esc(pico.name)}</h3><p style="margin:0 0 8px">${esc(pico.address)}<br><a href="${mapUrl(pico)}" target="_blank" rel="noopener">Directions</a> &nbsp; <a href="${esc(pico.url)}" target="_blank" rel="noopener">Pico website</a></p>
         <ul class="plain">${S.facts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -1116,13 +1150,80 @@ async function loadPhotos(){
   }catch(e){ /* no photos, the page still works */ }
 }
 
+/* ---------- Pico snow tracker (Open-Meteo, fetched in the visitor's browser) ---------- */
+const SN=TRIP.snow; let SNOW=null, SNOW_ERR=false;
+function snowBox(){ return `<div class="panel snow snowbox" aria-live="polite">${snowHTML()}</div>`; }
+function toIn(v,u){ if(v==null||isNaN(v)) return null; u=String(u||"").toLowerCase();
+  if(u==="m") return v*39.3701; if(u==="cm") return v/2.54; if(u==="mm") return v/25.4; if(u==="ft") return v*12; return v; }
+const fmtIn = x => x==null ? "–" : (x<0.05 ? "0" : x<1 ? x.toFixed(1) : String(Math.round(x)));
+function snowHTML(){
+  const head=`<div class="snow-top"><h3>Snow at ${esc(SN.name)}</h3><span class="small">${esc(SN.elevation_label)}</span></div>`;
+  const links=`<p class="small" style="margin:8px 0 0"><a href="${esc(SN.report)}" target="_blank" rel="noopener">Pico's snow report (trails and lifts open)</a> &nbsp; <a href="${esc(SN.nws)}" target="_blank" rel="noopener">National Weather Service forecast</a></p>`;
+  if(SNOW_ERR) return head+`<p class="snow-msg">The snow forecast didn't load. Pico's own report below has today's numbers.</p>`+links;
+  if(!SNOW) return head+`<p class="snow-msg small">Loading the snow forecast…</p>`+links;
+  const t=todayStr(), D=SNOW.days, iT=D.findIndex(d=>d.date===t);
+  const past=D.filter(d=>d.date<t), next7=D.filter(d=>d.date>=t).slice(0,7);
+  const sum=a=>a.reduce((n,d)=>n+(d.snow||0),0);
+  const max=Math.max(1,...D.map(d=>d.snow||0));
+  const lastDay=D.length?D[D.length-1].date:t;
+  const firstSki=SN.ski_days[0], inRange=SN.ski_days.filter(x=>x<=lastDay&&x>=t);
+  let skiLine;
+  if(t>SN.ski_days[SN.ski_days.length-1]) skiLine="";
+  else if(inRange.length===SN.ski_days.length) skiLine=`Our ski days are in range: <b>${fmtIn(sum(D.filter(d=>SN.ski_days.includes(d.date))))}"</b> forecast across Dec 28 to 30. Long-range numbers swing a lot, so check again closer in.`;
+  else if(inRange.length) skiLine=`The first of our ski days is now in range. The rest show up over the next few days.`;
+  else { const into=new Date(d0(firstSki)-(D.length-past.length-1)*864e5); skiLine=`Our ski days (Dec 28 to 30) come into forecast range around ${MON[into.getMonth()]} ${into.getDate()}.`; }
+  const cols=D.map(d=>{ const dd=d0(d.date), cls=[d.date<t?"past":"", d.date===t?"today":"", SN.ski_days.includes(d.date)?"skiday":""].join(" ");
+    const h=Math.round(((d.snow||0)/max)*100);
+    return `<div class="sd ${cls}" ${d.date===t?'id="snow-today"':""} title="${esc(nice(d.date))}: ${fmtIn(d.snow)} in of snow">
+      <span class="amt">${d.snow>=0.05?fmtIn(d.snow)+'"':""}</span>
+      <span class="col"><span class="fill" style="height:${h}%"></span></span>
+      <span class="rain">${d.rain>=0.05?"rain":""}</span>
+      <span class="dl">${DOW[dd.getDay()].slice(0,2)}</span><span class="dn">${dd.getMonth()+1}/${dd.getDate()}</span>
+      <span class="tmp">${d.hi==null?"":Math.round(d.hi)+"°"}<br><span class="small" style="font-size:11.5px">${d.lo==null?"":Math.round(d.lo)+"°"}</span></span>
+    </div>`; }).join("");
+  return head+`
+    <div class="snow-stats">
+      <div><b>${fmtIn(SNOW.depth)}"</b><span>on the ground now (estimate)</span></div>
+      <div><b>${fmtIn(sum(past))}"</b><span>fell in the last 7 days</span></div>
+      <div><b>${fmtIn(sum(next7))}"</b><span>forecast next 7 days</span></div>
+    </div>
+    ${skiLine?`<p class="snow-msg">${skiLine}</p>`:""}
+    <div class="strip" role="img" aria-label="Daily snowfall at Pico, past week and next ${D.length-past.length} days">${cols}</div>
+    <ul class="snow-key"><li><i style="background:#5b9fd6"></i>Snowfall, inches</li><li><i style="background:#e3f4e9;border:2px solid var(--green)"></i>Our ski days</li><li>High and low, °F at the summit</li><li>Faded days already happened</li></ul>
+    <p class="small" style="margin:6px 0 0">Weather-model estimates from Open-Meteo, refreshed hourly. Pico's report has the real base depth, trails and lifts.</p>`+links;
+}
+function paintSnow(){
+  document.querySelectorAll(".snowbox").forEach(el=>{ el.innerHTML=snowHTML(); const st=el.querySelector(".strip"), td=el.querySelector("#snow-today");
+    if(st&&td) st.scrollLeft=Math.max(0,td.offsetLeft-st.offsetLeft-4*50); });
+}
+async function loadSnow(){
+  const key="vt26-snow", now=Date.now();
+  try{ const c=JSON.parse(localStorage.getItem(key)||"null"); if(c&&now-c.at<36e5&&c.data&&c.data.days&&c.data.days.length){ SNOW=c.data; paintSnow(); return; } }catch(e){}
+  const u="https://api.open-meteo.com/v1/forecast?latitude="+SN.lat+"&longitude="+SN.lon+"&elevation="+SN.elevation_m+
+    "&daily=snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&hourly=snow_depth&past_days=7&forecast_days=16"+
+    "&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York";
+  try{
+    const r=await fetch(u); if(!r.ok) throw new Error(r.status);
+    const j=await r.json(), dl=j.daily||{}, du=j.daily_units||{}, hr=j.hourly||{}, hu=j.hourly_units||{};
+    const days=(dl.time||[]).map((date,i)=>({date, snow:toIn(dl.snowfall_sum&&dl.snowfall_sum[i],du.snowfall_sum), rain:toIn(dl.rain_sum&&dl.rain_sum[i],du.rain_sum),
+      hi:dl.temperature_2m_max?dl.temperature_2m_max[i]:null, lo:dl.temperature_2m_min?dl.temperature_2m_min[i]:null}));
+    if(!days.length) throw new Error("empty");
+    // depth: latest hourly value at or before now (Eastern)
+    let depth=null; const nowET=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+    (hr.time||[]).forEach((tm,i)=>{ const v=hr.snow_depth&&hr.snow_depth[i]; if(v!=null&&new Date(tm)<=nowET) depth=toIn(v,hu.snow_depth); });
+    SNOW={days,depth}; SNOW_ERR=false;
+    try{ localStorage.setItem(key,JSON.stringify({at:now,data:SNOW})); }catch(e){}
+  }catch(e){ SNOW_ERR=true; }
+  paintSnow();
+}
+
 /* ---------- snow ---------- */
 (function(){ const h=$(".hero"); for(let i=0;i<14;i++){ const f=document.createElement("span"); f.className="flake"; f.style.left=(Math.random()*100)+"%"; f.style.animationDuration=(6+Math.random()*7)+"s"; f.style.animationDelay=(-Math.random()*10)+"s"; h.appendChild(f);} })();
 
 /* ---------- go ---------- */
 renderHome(); renderDays(); renderTravel(); renderSki(); renderDinners(); renderExplore(); buildIndex();
 $("#foot").textContent="Plan last updated "+nice(TRIP.updated)+", "+d0(TRIP.updated).getFullYear()+", from the "+TRIP.source+". The live plan is in Wanderlog; this page is the easy-to-read copy. Dinner options checked "+nice(DN.checked)+".";
-loadPhotos();
+loadPhotos(); loadSnow();
 window.__TRIP_TEST__={INDEX,runSearch,show,state,renderExplore,hoursOn,eatBlock};
 })();
 </script>
