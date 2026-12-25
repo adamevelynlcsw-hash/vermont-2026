@@ -25,8 +25,8 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-11-26",
-  source: "Wanderlog export dated November 26, 2026",
+  updated: "2026-12-25",
+  source: "Wanderlog export dated November 26, 2026, with flight updates from December 25",
   start: "2026-12-26",
   end: "2027-01-01",
 
@@ -47,9 +47,9 @@ const TRIP = {
         { code: "AA 4370", track: "AAL4370", from: "Philadelphia (PHL)", dep: "10:12 AM", to: "Boston (BOS)", arr: "11:41 AM" }
       ] },
     { group: "Seattle crew", who: "Levi, Jess", dir: "Getting there", date: "2026-12-25",
-      note: "Red-eye. Leaves Friday night, lands Saturday morning, about five hours ahead of the Orlando crew.",
+      note: "Red-eye. Leaves Friday night, lands Saturday morning, about four hours ahead of the Orlando crew.",
       legs: [
-        { code: "DL 473", track: "DAL473", from: "Seattle (SEA)", dep: "10:00 PM Pacific, Fri Dec 25", to: "Boston (BOS)", arr: "6:33 AM Eastern, Sat Dec 26" }
+        { code: "DL 473", track: "DAL473", from: "Seattle (SEA)", dep: "11:15 PM Pacific, Fri Dec 25", to: "Boston (BOS)", arr: "7:37 AM Eastern, Sat Dec 26" }
       ] },
     { group: "Orlando crew", who: "Adam, Anna, Johnny, Kaya, Lily", dir: "Going home", date: "2027-01-01",
       legs: [
@@ -182,8 +182,8 @@ const TRIP = {
       { id: "maple", meal: "Dinner at the resort", note: "No driving after a long travel day." }
     ],
     items: [
-      { time: "6:33 AM", status: "confirmed", text: "Levi and Jess land in Boston on DL 473 from Seattle." },
       { time: "6:00 AM", status: "confirmed", text: "Orlando crew leaves MCO on AA 1706, connects in Philadelphia on AA 4370, lands in Boston at 11:41 AM." },
+      { time: "7:37 AM", status: "confirmed", text: "Levi and Jess land in Boston on DL 473 from Seattle." },
       { time: "2:00 PM", status: "confirmed", text: "Pick up both rental cars at Budget, Boston Logan.", p: "budget" },
       { time: "Afternoon", status: "confirmed", text: "Drive to Brownsville, about 2 hr 15 min to 2 hr 45 min. Check in at the resort from 4:00 PM and settle in.", p: "resort" },
       { status: "optional", text: "Grab provisions at Brownsville Butcher & Pantry. It closes at 7:00 PM, so this only works if the drive goes smoothly.", p: "butcher" },
