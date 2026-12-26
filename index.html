@@ -25,7 +25,7 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates from December 25",
   start: "2026-12-26",
   end: "2027-01-01",
@@ -110,7 +110,7 @@ const TRIP = {
   dinners: {
     repo: "adamevelynlcsw-hash/vermont-2026",
     checked: "2026-11-27",
-    intro: "Options for the two dinners out and New Year's Eve, not reservations. Hours were checked Nov 27. None of these has posted holiday-week hours, so call before counting on a night.",
+    intro: "Options for the two dinners out and New Year's Eve, not reservations. Dinner hours were checked Nov 27, so call before counting on a night. New Year's Eve events were checked Dec 26, and the drive times are estimates.",
     picks: [
       { id: "windsor-station", name: "Windsor Station Restaurant & Barroom", short: "Windsor Station", town: "Windsor", drive: "About 15 min", top: true, tag: "Top pick for the free night",
         why: "Scratch kitchen in a 1900 train depot. Pasta is made fresh every day.",
@@ -145,26 +145,57 @@ const TRIP = {
       "Wed Dec 30: Windsor Station, Carpenter & Main, Big Fatty's, Skunk Hollow (Sushi Yoshi is closed)",
       "Thu Dec 31: all five, but none has posted a New Year's Eve menu or hours"
     ],
+    // nearest first; ticket: true moves an option into the lower group
     nye: [
-      { id: "nye-vins-richardsons", name: "VINS Forest of Lights, then Richardson's Tavern", short: "VINS Forest of Lights, then Richardson's Tavern", top: true, tag: "Top pick", drive: "Quechee about 30 min, then about 15 more to Woodstock",
-        what: "Walk the lit forest trails at the raptor center (entry at 4:30 or 5:30, closes at 7), then a four-course prix fixe at the Woodstock Inn's tavern. Seatings 5:30-9:30, adults only.",
-        cost: "VINS $15 per adult. Dinner $185++ per person, about $1,295 for 7 before tax, service and drinks. Wine pairing $90++.",
-        status: "Both confirmed for Dec 31, 2026.",
-        book: "VINS: timed tickets online, non-refundable. Richardson's: reservations required, by the inn's holiday dining phone line or email. No online booking yet." },
-      { id: "nye-killington", name: "Killington New Year's Eve fireworks", short: "Killington NYE fireworks", tag: "Free", drive: "About 50 min",
-        what: "Free resort party at the K-1 base: live music, a groomer parade, and fireworks right after.",
-        cost: "Free in past years.",
-        status: "On Killington's 2026 events calendar. Times are not posted yet (past years: parade at 5 PM).",
-        book: "No tickets in past years. Pair it with Sushi Yoshi after, since it is open Thursdays." },
-      { id: "nye-close", name: "Keep it close", short: "Keep it close", tag: "Easy", drive: "About 15 min",
+      { id: "nye-harpoon", name: "Harpoon Brewery, Windsor", short: "Harpoon Brewery, Windsor", map: "Harpoon Riverbend Taps, 336 Ruth Carney Drive, Windsor VT", top: true, tag: "Top pick", drive: "10 to 15 min",
+        what: "Live music 5 to 8 PM, with dinner, beer and holiday cocktails. Closes at 8:00 PM, so it is an early night before our 4:15 AM start. Under 21 is fine with a parent.",
+        cost: "No cover listed. Regular menu prices.",
+        status: "New Year's Eve hours posted: 11 AM to 8 PM.",
+        book: "Reserve for seven on OpenTable or call 802-674-5491." },
+      { id: "nye-close", name: "Keep it close", short: "Keep it close", map: "Windsor Station Windsor VT", tag: "Easy", drive: "About 15 min",
         what: "A regular dinner at Windsor Station or Skunk Hollow, then a toast back at the resort.",
         cost: "Regular menu prices.",
-        status: "Both are normally open Thursdays. No New Year's Eve menu posted.",
-        book: "Call early." }
+        status: "Both are normally open Thursdays. New Year's Eve hours not confirmed.",
+        book: "Call early." },
+      { id: "nye-okemo", name: "Okemo kids' party, Ludlow", short: "Okemo party, Jackson Gore", map: "Roundhouse at Jackson Gore, 111 Jackson Gore Road, Ludlow VT", tag: "Aimed at kids", drive: "About 35 min",
+        what: "Games, crafts and music in the Roundhouse at Jackson Gore, 6 to 9 PM. No fireworks this year.",
+        cost: "No ticket listed.",
+        status: "Posted for Dec 31, 2026.",
+        book: "Nothing to book. Questions: 802-228-1400." },
+      { id: "nye-killington", name: "Killington New Year's Eve fireworks", short: "Killington NYE fireworks", map: "K-1 Lodge, 4563 Killington Rd, Killington VT", tag: "Free fireworks", drive: "About 55 min",
+        what: "Music from 2:30 PM, s'mores and cocoa from 4:00 while they last, groomer parade at 5:00, then fireworks. Arrive by 4:00 and eat early, because food may be limited after 5:00. Back at the villa around 7:00.",
+        cost: "Free.",
+        status: "Posted for Dec 31, 2026. Go only if roads are clear, since the drive back is dark and over Sherburne Pass.",
+        book: "No tickets. Check newengland511.org and Killington's page that morning." },
+      { id: "nye-richardsons", ticket: true, name: "Richardson's Tavern, Woodstock Inn", short: "Richardson's Tavern", map: "Richardson's Tavern Woodstock Inn Woodstock VT", tag: "Reservation required", drive: "About 25 min",
+        what: "Four-course prix fixe dinner. Seatings 5:30 to 9:30, adults only.",
+        cost: "$185++ per person, about $1,295 for 7 before tax, service and drinks. Wine pairing $90++.",
+        status: "Posted for Dec 31, 2026 when checked Nov 27. Availability not rechecked.",
+        book: "By the inn's holiday dining phone line or email." },
+      { id: "nye-claremont", ticket: true, name: "Claremont First Night, NH", short: "Claremont First Night", map: "Claremont Savings Bank Community Center, 152 South St, Claremont NH", tag: "Button required", drive: "25 to 30 min",
+        what: "Last year: bowling, mini golf, tubing and s'mores around town from 6 PM, with fireworks at Arrowhead at 10 PM.",
+        cost: "$1 button last year.",
+        status: "Not confirmed for 2026. Call before counting on it. The fireworks are late for our early start.",
+        book: "Community Center: 603-542-7019." },
+      { id: "nye-sawtooth", ticket: true, name: "Canopy at Sawtooth Kitchen, Hanover NH", short: "Sawtooth Kitchen show", map: "Sawtooth Kitchen Bar and Stage, Allen St, Hanover NH", tag: "Ticket required", drive: "About 35 min",
+        what: "Funk and jam band with a champagne toast at midnight. The music starts at 10 PM, which is late for our early start.",
+        cost: "$15 ahead, $20 at the door.",
+        status: "Posted for Dec 31, 2026. Expected to sell out.",
+        book: "Buy ahead. Questions: 603-643-5134." },
+      { id: "nye-whaleback", ticket: true, name: "Whaleback disco party, Enfield NH", short: "Whaleback NYE party", map: "Whaleback Mountain, 160 Whaleback Mountain Rd, Enfield NH", tag: "Ticket likely", drive: "About 40 min",
+        what: "Party 7 to 10 PM at a small ski hill, with fireworks at 9 PM.",
+        cost: "This year's price not found. Last year was $50 with dinner.",
+        status: "Listed for Dec 31, 2026.",
+        book: "Call 603-448-5500 for price and tickets." },
+      { id: "nye-newlondon", ticket: true, name: "New Year's New London, NH", short: "New Year's New London", map: "Center for the Arts, 428 Main St, New London NH", tag: "Evening tickets", drive: "45 to 50 min",
+        what: "Town-wide celebration with ice skating, a community chili supper, salsa dancing and live music.",
+        cost: "Some daytime activities are free. Ticketed events start at 5 PM.",
+        status: "Posted for Dec 31, 2026.",
+        book: "See the schedule at centerfortheartsnh.org." }
     ],
     extras: [
-      "Cheaper version of the top pick: the Woodstock Inn's Red Rooster serves its regular menu 5-9:30 on New Year's Eve, all ages, with the bar open until 12:30.",
-      "Daytime bonus: the VINS Nature Center has live raptors and is open daily 10-4, so the group could go in the afternoon and stay for the lights.",
+      "Cheaper than Richardson's: the Woodstock Inn's Red Rooster serves its regular menu 5-9:30 on New Year's Eve, all ages, with the bar open until 12:30.",
+      "Daytime bonus: the VINS Nature Center has live raptors and is open daily 10-4, so the group could go in the afternoon. Its Forest of Lights is sold out on New Year's Eve.",
       "Watch list, nothing posted for 2026 yet: the Woolen Mill Comedy Club's New Year's Eve show and party in Bridgewater (8 PM to 1 AM in past years), the Quechee Inn's New Year's Eve dinner (sold as a two-night package), and Public House in Quechee (ran a special dinner in 2025)."
     ]
   },
@@ -274,7 +305,7 @@ const TRIP = {
     { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["mabi","billings","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
     eat: [
       { id: "worthy", meal: "Early New Year's Eve dinner", note: "On US-4 just east of Woodstock village. Casual, loud and built for groups, with one of the best beer lists in the state. Go at opening and we are home by 7:00.", top: true },
-      { id: "harpoon", meal: "Early New Year's Eve dinner", note: "Fifteen minutes from the villa, the shortest drive home of any option. Kitchen runs to 8:00 PM on Thursdays." },
+      { id: "harpoon", meal: "Early New Year's Eve dinner", note: "Fifteen minutes from the villa, the shortest drive home of any option. New Year's Eve: open 11 AM to 8 PM, live music 5 to 8. Reserve for seven." },
       { id: "windsorstation", meal: "Early New Year's Eve dinner", note: "Opens 4:00 PM in Windsor. Reserve for seven." },
       { id: "sante", meal: "Lunch or dinner", note: "Thursday lunch 12:00 to 3:00 PM fits the Woodstock day." },
       { id: "oakes", meal: "Breakfast or dinner", note: "Breakfast before Billings Farm, or dinner from 5:00 PM." },
@@ -292,6 +323,8 @@ const TRIP = {
       { status: "confirmed", text: "Marsh-Billings-Rockefeller National Historical Park.", p: "mabi", warn: "The mansion and visitor center are closed for winter. The carriage-road trails are open for a walk or snowshoe." },
       { status: "confirmed", text: "Billings Farm & Museum, right next door. Farm animals and, on some days, horse-drawn sleigh rides.", p: "billings" },
       { status: "optional", text: "Meal in Woodstock. Options: Santé, Oakes & Evelyn, Cloudland Farm, Mon Vert Cafe.", p: "sante", warn: "Mon Vert Cafe is listed as closed on Thursdays. New Year's Eve tables go early, so reserve soon." },
+      { time: "5:00 to 8:00 PM", status: "optional", text: "New Year's Eve at Harpoon in Windsor: live music and dinner, 10 to 15 minutes from the villa.", p: "harpoon" },
+      { time: "4:00 to 6:00 PM", status: "optional", text: "Instead of Harpoon, if roads are clear: free fireworks at Killington's K-1 Lodge, right after the 5:00 PM groomer parade. About 55 minutes each way. More choices are on the Dinners and NYE tab." },
       { time: "Evening", status: "confirmed", text: "Back to the villa early. Pack the cars tonight because we leave at about 4:15 AM." }
     ] },
     { date: "2027-01-01", title: "Heading home", places: ["resort","budget"], eatNote: "Nothing near the villa is open at 4:15 AM. Pack breakfast and coffee the night before.",
@@ -369,7 +402,7 @@ const TRIP = {
     { id: "vins", name: "VINS Nature Center (raptors and wild bird rehab)", type: "do", area: "Quechee", src: "plan", drive: "25 to 30 min",
       address: "149 Natures Way, Quechee, VT 05059", phone: "802-359-5000", wiki: "Vermont Institute of Natural Science", url: "https://vinsweb.org/visit",
       hours: ["10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM"],
-      blurb: "Owls, hawks and eagles up close, plus a treetop canopy walk. Adults $20, ages 4 to 17 $17. Their Forest of Lights runs on winter evenings with a separate ticket." },
+      blurb: "Owls, hawks and eagles up close, plus a treetop canopy walk. Adults $20, ages 4 to 17 $17. Their Forest of Lights runs on winter evenings with a separate ticket, and Dec 31 is sold out." },
     { id: "arrowhead", name: "Arrowhead Recreation Area", type: "do", area: "Claremont NH", src: "plan", drive: "about 25 min",
       address: "18 Robert Easter Way, Claremont, NH 03743", wiki: "Claremont, New Hampshire",
       blurb: "Small community hill with tubing and skiing. Check which days it is running." },
@@ -1009,10 +1042,11 @@ const DN = TRIP.dinners;
 const PK_KEY = "vt26-dinner-picks";
 let PICKS = { dinners: [], nye: "", who: "" };
 try{ const sv = JSON.parse(localStorage.getItem(PK_KEY)||"null"); if(sv && Array.isArray(sv.dinners)) PICKS = Object.assign(PICKS, sv); }catch(e){}
+if(PICKS.nye && !DN.nye.some(x=>x.id===PICKS.nye)) PICKS.nye="";
 function storePicks(){ try{ localStorage.setItem(PK_KEY, JSON.stringify(PICKS)); }catch(e){} }
 const dnById = id => DN.picks.concat(DN.nye).find(x=>x.id===id);
 const dnName = id => { const x=dnById(id); return x ? x.short : id; };
-const lookDn = x => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((x.short||x.name)+" "+(x.town||"Woodstock VT"));
+const lookDn = x => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.map||((x.short||x.name)+" "+(x.town||"Woodstock VT")));
 function picksText(){
   const who=(PICKS.who||"").trim()||"a traveler";
   const out=["Dinner picks from "+who,
@@ -1068,7 +1102,10 @@ function renderDinners(){
     <details class="nights"><summary>Which nights work</summary><ul class="plain">${DN.nights.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>
     <div class="cards">${DN.picks.map(x=>dinnerCard(x,"dinner")).join("")}</div>
     <h3 id="nye">New Year's Eve, Thu Dec 31: ${DN.nye.length} options</h3>
-    <div class="cards">${DN.nye.map(x=>dinnerCard(x,"nye")).join("")}</div>
+    <p class="dn-extra"><b>No ticket needed, nearest first</b></p>
+    <div class="cards">${DN.nye.filter(x=>!x.ticket).map(x=>dinnerCard(x,"nye")).join("")}</div>
+    <p class="dn-extra"><b>Ticket, button or reservation required, nearest first</b></p>
+    <div class="cards">${DN.nye.filter(x=>x.ticket).map(x=>dinnerCard(x,"nye")).join("")}</div>
     <h3>Also worth knowing</h3>${DN.extras.map(t=>`<p class="dn-extra">${esc(t)}</p>`).join("")}
     ${picksBox()}`;
   paintPicks();
