@@ -225,11 +225,11 @@ const TRIP = {
       { time: "About 7:20 PM", status: "confirmed", text: "Check in at the resort. The front desk is staffed until 11:00 PM.", p: "resort" },
       { time: "Evening", status: "optional", text: "Takeout at the villa and an early night." }
     ] },
-    { date: "2026-12-27", title: "Ski rental pickup and a look around", places: ["totem","apm","saga","storrs"], eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
+    { date: "2026-12-27", title: "Raptors at VINS and ski rental pickup", places: ["vins","totem","apm","saga","storrs"], eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
     eat: [
       { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow.", top: true },
-      { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5, on the Windsor side of the morning." },
-      { id: "harpoon", meal: "Lunch", note: "Lunch before the drive to Ludlow. Closes at 6:00 PM on Sundays." },
+      { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5 in Windsor." },
+      { id: "harpoon", meal: "Lunch", note: "Late lunch or an early dinner after the ski shop. Closes at 6:00 PM on Sundays." },
       { id: "artisanspark", meal: "Cook-in shopping", note: "Cheese, spirits and preserves next to Harpoon." },
       { id: "singletons", meal: "Groceries on the way", note: "On Route 131, the road we take to Ludlow. Smoked and marinated meats for the villa grill pan." },
       { id: "outerlimits", meal: "After the rental pickup", note: "Five minutes from the ski shop on the way home." },
@@ -242,8 +242,10 @@ const TRIP = {
       { id: "maple", meal: "Dinner at the resort", note: "Zero driving." }
     ],
     items: [
-      { time: "About 2:00 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Sunday rental hours are 7:30 AM to 5:00 PM.", p: "totem" },
-      { status: "optional", text: "Flexible sightseeing around Windsor, Vermont and Cornish, New Hampshire before the pickup." },
+      { time: "10:15 AM to 12:15 PM", status: "confirmed", text: "VINS Nature Center in Quechee. Tickets are bought for all seven. Leave the villa about 9:40. The live raptor show is listed for 11:00 AM. Admission covers the exhibits and canopy walk; the evening Forest of Lights is a separate ticket.", p: "vins" },
+      { time: "About 12:15 PM", status: "optional", text: "Quick lunch in Quechee, then about 50 minutes to Ludlow." },
+      { time: "2:00 to 2:30 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Sunday rental hours are 7:30 AM to 5:00 PM.", p: "totem" },
+      { status: "optional", text: "If there is time after the pickup: a look around Windsor, Vermont and Cornish, New Hampshire." },
       { status: "optional", text: "American Precision Museum.", p: "apm", warn: "Winter hours are weekdays only, so it looks closed this Sunday." },
       { status: "optional", text: "Saint-Gaudens National Historical Park.", p: "saga", warn: "Buildings are closed for winter. The grounds are open in daylight for a walk." },
       { status: "optional", text: "Storrs Hill Ski Area for a warm-up after the pickup.", p: "storrs", warn: "Sunday hours end at 5:00 PM and it is about an hour from Ludlow, so this is a short late-afternoon session, not an evening one." }
