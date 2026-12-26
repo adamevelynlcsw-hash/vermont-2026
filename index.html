@@ -225,7 +225,7 @@ const TRIP = {
       { time: "About 7:20 PM", status: "confirmed", text: "Check in at the resort. The front desk is staffed until 11:00 PM.", p: "resort" },
       { time: "Evening", status: "optional", text: "Takeout at the villa and an early night." }
     ] },
-    { date: "2026-12-27", title: "Raptors at VINS and ski rental pickup", places: ["vins","totem","apm","saga","storrs"], eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
+    { date: "2026-12-27", title: "Raptors at VINS and ski rental pickup", places: ["vins","totem","cornishbridge","storrs"], eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
     eat: [
       { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow.", top: true },
       { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5 in Windsor." },
@@ -246,8 +246,6 @@ const TRIP = {
       { time: "About 12:15 PM", status: "optional", text: "Quick lunch in Quechee, then about 50 minutes to Ludlow." },
       { time: "2:00 to 2:30 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Sunday rental hours are 7:30 AM to 5:00 PM.", p: "totem" },
       { status: "optional", text: "If there is time after the pickup: a look around Windsor, Vermont and Cornish, New Hampshire." },
-      { status: "optional", text: "American Precision Museum.", p: "apm", warn: "Winter hours are weekdays only, so it looks closed this Sunday." },
-      { status: "optional", text: "Saint-Gaudens National Historical Park.", p: "saga", warn: "Buildings are closed for winter. The grounds are open in daylight for a walk." },
       { status: "optional", text: "Storrs Hill Ski Area for a warm-up after the pickup.", p: "storrs", warn: "Sunday hours end at 5:00 PM and it is about an hour from Ludlow, so this is a short late-afternoon session, not an evening one." }
     ] },
     { date: "2026-12-28", title: "Pico, ski day 1", places: ["pico","longtrail"], eatNote: "Brownsville Butcher & Pantry, Windsor Station, Ramunto's and Woodstock Farmers' Market are listed as closed Mondays. Cook-in supplies need to be in the villa already.",
@@ -282,7 +280,7 @@ const TRIP = {
       { time: "Early", status: "confirmed", text: "Second day at Pico Mountain. Same drive: about 50 to 55 minutes on US-4 through Woodstock.", p: "pico" },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
-    { date: "2026-12-30", title: "Pico, ski day 3, and gear goes back", places: ["pico","totem","montshire","simonpearce","quechee","wrj"], eatNote: "Homestyle, Outer Limits, The Downtown Grocery, The Loft Tavern and The Maple Kitchen are listed as closed Wednesdays. Gear is due back in Ludlow by 5:00 PM, so dinner in Ludlow or Proctorsville saves a trip.",
+    { date: "2026-12-30", title: "Pico, ski day 3, and gear goes back", places: ["pico","totem","simonpearce","quechee","wrj"], eatNote: "Homestyle, Outer Limits, The Downtown Grocery, The Loft Tavern and The Maple Kitchen are listed as closed Wednesdays. Gear is due back in Ludlow by 5:00 PM, so dinner in Ludlow or Proctorsville saves a trip.",
     eat: [
       { id: "mojo", meal: "Dinner after the gear return", note: "Two minutes from the ski shop and open from 4:00 PM. The room is small, so call ahead for seven or take it back to the villa.", top: true },
       { id: "nonnos", meal: "Dinner after the gear return", note: "Italian next to the ski shop. Open all day." },
@@ -293,24 +291,23 @@ const TRIP = {
       { id: "bigfattys", meal: "Bad-weather day", note: "Barbecue in White River Junction." },
       { id: "tuckerbox", meal: "Bad-weather day", note: "Turkish cafe in White River Junction." },
       { id: "simonpearce", meal: "Bad-weather day", note: "Lunch above the waterfall in Quechee. Reserve." },
-      { id: "kingarthur", meal: "Bad-weather day", note: "Bakery cafe beside the Montshire Museum." }
+      { id: "kingarthur", meal: "Bad-weather day", note: "Bakery cafe in Norwich." }
     ],
     items: [
       { time: "Early", status: "confirmed", text: "Third day at Pico Mountain.", p: "pico" },
       { time: "About 4:00 PM", status: "confirmed", text: "Leave Pico. Leaving a little earlier gives some slack for the gear return." },
       { time: "By 5:00 PM", status: "confirmed", text: "Return all rentals to Totem Pole Ski Shop in Ludlow, about 30 minutes from Pico.", p: "totem" },
-      { status: "backup", text: "If the weather is bad: Montshire Museum of Science.", p: "montshire" },
       { status: "backup", text: "If the weather is bad: Simon Pearce glassblowing and restaurant.", p: "simonpearce" },
       { status: "backup", text: "If the weather is bad: wander Quechee or White River Junction.", p: "quechee" },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
-    { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["mabi","billings","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
+    { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["woodstockvillage","quechee","mabi","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
     eat: [
       { id: "worthy", meal: "Early New Year's Eve dinner", note: "On US-4 just east of Woodstock village. Casual, loud and built for groups, with one of the best beer lists in the state. Go at opening and we are home by 7:00.", top: true },
       { id: "harpoon", meal: "Early New Year's Eve dinner", note: "Fifteen minutes from the villa, the shortest drive home of any option. New Year's Eve: open 11 AM to 8 PM, live music 5 to 8. Reserve for seven." },
       { id: "windsorstation", meal: "Early New Year's Eve dinner", note: "Opens 4:00 PM in Windsor. Reserve for seven." },
       { id: "sante", meal: "Lunch or dinner", note: "Thursday lunch 12:00 to 3:00 PM fits the Woodstock day." },
-      { id: "oakes", meal: "Breakfast or dinner", note: "Breakfast before Billings Farm, or dinner from 5:00 PM." },
+      { id: "oakes", meal: "Breakfast or dinner", note: "Breakfast before the village, or dinner from 5:00 PM." },
       { id: "angkor", meal: "Dinner", note: "Cambodian and Thai in Woodstock, for a change from pub food. Reported as reservation-only." },
       { id: "ramuntos", meal: "Early dinner", note: "Ten minutes west of Woodstock. Opens 3:00 PM on Thursdays." },
       { id: "skunk", meal: "Dinner near the villa", note: "Ten minutes from the villa. Call about New Year's Eve." },
@@ -322,13 +319,14 @@ const TRIP = {
       { id: "maple", meal: "Dinner at the resort", note: "Zero driving on New Year's Eve." }
     ],
     items: [
-      { status: "confirmed", text: "Marsh-Billings-Rockefeller National Historical Park.", p: "mabi", warn: "The mansion and visitor center are closed for winter. The carriage-road trails are open for a walk or snowshoe." },
-      { status: "confirmed", text: "Billings Farm & Museum, right next door. Farm animals and, on some days, horse-drawn sleigh rides.", p: "billings" },
+      { status: "confirmed", text: "Small-town day: Woodstock village shops and the Middle Covered Bridge.", p: "woodstockvillage" },
+      { status: "optional", text: "Quechee village on the way, about 15 minutes before Woodstock.", p: "quechee" },
+      { status: "optional", text: "Carriage-road trails at Marsh-Billings-Rockefeller for a walk or snowshoe. Outdoors only; the buildings are closed for winter.", p: "mabi" },
       { status: "optional", text: "Meal in Woodstock. Options: Santé, Oakes & Evelyn, Cloudland Farm, Mon Vert Cafe.", p: "sante", warn: "Mon Vert Cafe is listed as closed on Thursdays. New Year's Eve tables go early, so reserve soon." },
       { time: "About 3:15 PM", status: "optional", text: "Leave Woodstock for Killington, about 35 minutes west on US-4." },
       { time: "4:00 to 6:00 PM", status: "optional", text: "Our New Year's Eve pick: Killington's K-1 Lodge. Free, with s'mores from 4:00, the groomer parade at 5:00 and fireworks right after. Eat before 5:00, when food may get limited. Back at the villa around 7:00." },
       { time: "7:00 to 10:00 PM", status: "backup", text: "If Killington falls through: Whaleback in Enfield, New Hampshire, about 40 minutes away. Fireworks at 9:00 PM. Call 603-448-5500 for the price first." },
-      { time: "Evening", status: "confirmed", text: "Back to the villa early. Pack the cars tonight because we leave at about 4:15 AM." }
+      { time: "Evening", status: "confirmed", text: "Back to the villa early. Have the cars packed before we head out for the day, because we leave at about 4:15 AM." }
     ] },
     { date: "2027-01-01", title: "Heading home", places: ["resort","budget"], eatNote: "Nothing near the villa is open at 4:15 AM. Pack breakfast and coffee the night before.",
     eat: [
@@ -394,14 +392,6 @@ const TRIP = {
     { id: "mabi", name: "Marsh-Billings-Rockefeller National Historical Park", type: "do", area: "Woodstock", src: "plan", drive: "about 25 min",
       address: "69 Old River Road, Woodstock, VT 05091", wiki: "Marsh-Billings-Rockefeller National Historical Park", url: "https://www.nps.gov/mabi/planyourvisit/planyourvisit-winter.htm",
       blurb: "Vermont's national park. In winter the buildings are closed, and the carriage roads up Mount Tom are open in daylight. About four miles are free to walk or snowshoe. Other trails need a Woodstock Nordic Center pass." },
-    { id: "billings", name: "Billings Farm & Museum", type: "do", area: "Woodstock", src: "plan", drive: "about 25 min",
-      address: "69 Old River Road, Woodstock, VT 05091", phone: "802-457-2355", wiki: "Billings Farm & Museum", url: "https://billingsfarm.org/",
-      hours: ["10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM"],
-      blurb: "Working dairy farm with a holiday program. Last year it ran 10:00 AM to 4:00 PM daily over Christmas week, with sleigh rides on some days, so plan to be done by 4:00." },
-    { id: "montshire", name: "Montshire Museum of Science", type: "do", area: "Norwich", src: "plan", drive: "about 35 min", status: "backup",
-      address: "1 Montshire Road, Norwich, VT 05055", wiki: "Montshire Museum of Science",
-      hours: ["10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM","10:00 AM to 5:00 PM"],
-      blurb: "Hands-on science museum. A bad-weather pick for Dec 30." },
     { id: "vins", name: "VINS Nature Center (raptors and wild bird rehab)", type: "do", area: "Quechee", src: "plan", drive: "25 to 30 min",
       address: "149 Natures Way, Quechee, VT 05059", phone: "802-359-5000", wiki: "Vermont Institute of Natural Science", url: "https://vinsweb.org/visit",
       hours: ["10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM"],
@@ -409,13 +399,6 @@ const TRIP = {
     { id: "arrowhead", name: "Arrowhead Recreation Area", type: "do", area: "Claremont NH", src: "plan", drive: "about 25 min",
       address: "18 Robert Easter Way, Claremont, NH 03743", wiki: "Claremont, New Hampshire",
       blurb: "Small community hill with tubing and skiing. Check which days it is running." },
-    { id: "apm", name: "American Precision Museum", type: "do", area: "Windsor", src: "plan", drive: "10 to 15 min", status: "optional",
-      address: "196 Main Street, Windsor, VT 05089", phone: "802-674-5781", wiki: "American Precision Museum", url: "https://americanprecision.org/",
-      hours: ["Closed","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","10:00 AM to 4:00 PM","Closed"],
-      blurb: "Old armory full of working machine tools. Winter hours are weekdays only." },
-    { id: "saga", name: "Saint-Gaudens National Historical Park", type: "do", area: "Cornish NH", src: "plan", drive: "about 20 min", status: "optional",
-      address: "139 Saint Gaudens Road, Cornish, NH 03745", wiki: "Saint-Gaudens National Historical Park", url: "https://www.nps.gov/saga/",
-      blurb: "Sculptor's estate. Buildings are closed until late May. The grounds and outdoor sculptures are open in daylight, with paths that are not cleared of snow." },
     { id: "quechee", name: "Quechee village", type: "do", area: "Quechee", src: "plan", drive: "25 to 30 min", status: "backup", wiki: "Quechee, Vermont",
       blurb: "Village browsing. Pairs with Simon Pearce, VINS and the gorge." },
     { id: "wrj", name: "White River Junction", type: "do", area: "White River Junction", src: "plan", drive: "about 30 min", status: "backup", wiki: "White River Junction, Vermont",
@@ -427,7 +410,7 @@ const TRIP = {
       blurb: "Why go: a 165-foot-deep gorge you can see from the US-4 bridge sidewalk in five minutes. Free, and half a mile from VINS." },
     { id: "cornishbridge", name: "Cornish-Windsor Covered Bridge", type: "do", area: "Windsor", src: "extra", drive: "10 to 15 min",
       address: "Bridge Street, Windsor, VT 05089", wiki: "Cornish–Windsor Covered Bridge",
-      blurb: "Why go: one of the longest wooden covered bridges in the country, and you drive through it to New Hampshire. Quick photo stop on the way to Saint-Gaudens." },
+      blurb: "Why go: one of the longest wooden covered bridges in the country, and you drive through it to New Hampshire. Quick photo stop." },
     { id: "nordic", name: "Woodstock Nordic Center snowshoes", type: "do", area: "Woodstock", src: "extra", drive: "about 25 min",
       address: "76 South Street, Woodstock, VT 05091", phone: "802-457-6674", wiki: "Woodstock, Vermont", url: "https://www.woodstockinn.com/do/things-to-do/woodstock-nordic-center",
       blurb: "Why go: rent snowshoes and walk Mount Peg or Mount Tom with no experience needed. Good for anyone skipping a ski day. Shop was listed as open 9:00 AM to 4:00 PM daily last season." },
@@ -638,7 +621,7 @@ const TRIP = {
       blurb: "Why go: riverside brewpub directly on our US-4 drive back from Pico, about 15 minutes from the mountain. Its ordering page showed Monday and Tuesday closed in November, while its current listing shows them open, so call first." },
     { id: "kingarthur", kind: "quick", name: "King Arthur Baking cafe and store", type: "food", area: "Norwich", src: "extra", drive: "about 35 min",
       address: "135 U.S. Route 5 South, Norwich, VT 05055", wiki: "King Arthur Baking",
-      blurb: "Why go: the flour company's own bakery. Pastries and bread to bring back to the villa. Pairs with the Montshire. Check hours." },
+      blurb: "Why go: the flour company's own bakery. Pastries and bread to bring back to the villa. Check hours." },
     { id: "sugarbush", kind: "shop", name: "Sugarbush Farm", type: "food", area: "Woodstock", src: "extra", drive: "about 30 min",
       address: "591 Sugarbush Farm Road, Woodstock, VT 05091",
       blurb: "Why go: free tastings of farm cheddar and four grades of maple syrup at a working hill farm. The road in is steep and unpaved, so go in daylight and good weather. Check hours." }
