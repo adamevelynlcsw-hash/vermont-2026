@@ -271,7 +271,7 @@ const TRIP = {
       { time: "Early", status: "confirmed", text: "Drive to Pico Mountain, about 50 to 55 minutes on US-4 through Woodstock. Aim for first chair.", p: "pico" },
       { status: "confirmed", text: "Pick up all seven passes, including Johnny's military passes." },
       { time: "11:00 AM or 1:30 PM", status: "optional", text: "Lunch on either side of the noon rush." },
-      { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions.", warn: "As of Dec 25, the National Weather Service expects rain and snow at Pico Monday, turning to all snow after about 3:00 PM, with gusts near 30 mph. Bring waterproof layers and check lifts and roads before leaving." }
+      { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions.", warn: "Winter Storm Watch from Mon 1:00 AM to Tue 1:00 PM. Snow is mainly after 9:00 AM, with 4 to 8 inches possible by evening and gusts to 36 mph. Go early, bring waterproof layers, and plan to head home by early afternoon." }
     ] },
     { date: "2026-12-29", title: "Pico, ski day 2", places: ["pico","longtrail"], eatNote: "The Maple Kitchen, Windsor Station and Ramunto's are listed as closed Tuesdays.",
     eat: [
@@ -659,6 +659,17 @@ const TRIP = {
   ],
 
   snow: {
+    /* optional second-opinion block: set until (last date shown) and clear when stale */
+    outlook: {
+      until: "2026-12-30", checked: "Checked Sun Dec 27, 8:40 AM. Forecasts for the Killington area.",
+      alert: "Winter Storm Watch: Mon 1:00 AM to Tue 1:00 PM. Heavy, wet snow is possible and travel could be very difficult.",
+      days: [
+        { day: "Mon Dec 28", app: "9.95 in", nws: "4 to 8 in, plus 6 to 10 in overnight", temp: "34 / 32", note: "Snow from mid-morning, maybe a wet mix. Gusts to 36 mph." },
+        { day: "Tue Dec 29", app: "4.87 in", nws: "1 to 3 in", temp: "32 / 25", note: "Fresh snow from overnight. Easing by late morning." },
+        { day: "Wed Dec 30", app: "2.93 in", nws: "Little or none listed", temp: "25 / 21", note: "Coldest ski day." }
+      ],
+      take: "Wet snow Monday, the freshest snow Tuesday, the coldest snow Wednesday."
+    },
     name: "Pico Mountain",
     lat: 43.6614, lon: -72.8431, elevation_m: 1209,
     elevation_label: "summit, 3,967 ft",
@@ -1254,9 +1265,11 @@ function snowBox(){ return `<div class="panel snow snowbox" aria-live="polite">$
 function toIn(v,u){ if(v==null||isNaN(v)) return null; u=String(u||"").toLowerCase();
   if(u==="m") return v*39.3701; if(u==="cm") return v/2.54; if(u==="mm") return v/25.4; if(u==="ft") return v*12; return v; }
 const fmtIn = x => x==null ? "–" : (x<0.05 ? "0" : x<1 ? x.toFixed(1) : String(Math.round(x)));
+function outlookHTML(){ const o=SN.outlook; if(!o||new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"})>o.until) return "";
+  return `<div class="snow-outlook" style="border-top:1px solid #bcd3de;margin-top:12px;padding-top:10px"><p style="margin:0 0 6px"><b>${esc(o.alert)}</b></p><ul style="margin:0;padding-left:18px">${o.days.map(d=>`<li style="margin-bottom:6px"><b>${esc(d.day)}</b>, ${esc(d.temp)}°F<br>Weather app: ${esc(d.app)}. Weather Service: ${esc(d.nws)}.<br>${esc(d.note)}</li>`).join("")}</ul><p style="margin:6px 0 0">${esc(o.take)}</p><p class="small" style="margin:4px 0 0">${esc(o.checked)}</p></div>`; }
 function snowHTML(){
   const head=`<div class="snow-top"><h3>Snow at ${esc(SN.name)}</h3><span class="small">${esc(SN.elevation_label)}</span></div>`;
-  const links=`<p class="small" style="margin:8px 0 0"><a href="${esc(SN.report)}" target="_blank" rel="noopener">Pico's snow report (trails and lifts open)</a> &nbsp; <a href="${esc(SN.nws)}" target="_blank" rel="noopener">National Weather Service forecast</a></p>`;
+  const links=outlookHTML()+`<p class="small" style="margin:8px 0 0"><a href="${esc(SN.report)}" target="_blank" rel="noopener">Pico's snow report (trails and lifts open)</a> &nbsp; <a href="${esc(SN.nws)}" target="_blank" rel="noopener">National Weather Service forecast</a></p>`;
   if(SNOW_ERR) return head+`<p class="snow-msg">The snow forecast didn't load. Pico's own report below has today's numbers.</p>`+links;
   if(!SNOW) return head+`<p class="snow-msg small">Loading the snow forecast…</p>`+links;
   const t=todayStr(), D=SNOW.days, iT=D.findIndex(d=>d.date===t);
