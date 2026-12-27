@@ -102,7 +102,7 @@ const TRIP = {
     ],
     rentals: [
       "Everyone's gear is reserved at Totem Pole Ski Shop in Ludlow for three days.",
-      "Pick up Sun Dec 27 at about 3:45 PM, before the 5:00 PM close. Day-before pickup is free after 2:00 PM.",
+      "Pick up Sun Dec 27 at about 2:20 PM. Day-before pickup is free after 2:00 PM.",
       "Return Wed Dec 30 by about 5:00 PM. Leave Pico by about 4:00 PM."
     ]
   },
@@ -226,14 +226,13 @@ const TRIP = {
       { time: "About 7:20 PM", status: "confirmed", text: "Check in at the resort. The front desk is staffed until 11:00 PM.", p: "resort" },
       { time: "Evening", status: "optional", text: "Takeout at the villa and an early night." }
     ] },
-    { date: "2026-12-27", title: "Raptors, covered bridges and ski rental pickup", places: ["vins","gorge","quecheebridge","taftsville","woodstockvillage","wfm","soupdog","pico","plymouthcheese","totem"],
-    route: [{"label": "Full route in Google Maps", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT%7CHistoric%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT%7CMiddle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT%7CSoup%20Dog%2C%202822%20Killington%20Rd%2C%20Killington%2C%20VT%7CPico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%7CPlymouth%20Artisan%20Cheese%2C%20106%20Messer%20Hill%20Rd%2C%20Plymouth%2C%20VT"}, {"label": "Part 1: VINS to lunch", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Soup%20Dog%2C%202822%20Killington%20Rd%2C%20Killington%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT%7CHistoric%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT%7CMiddle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT"}, {"label": "Part 2: lunch to the ski shop", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT&waypoints=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%7CPlymouth%20Artisan%20Cheese%2C%20106%20Messer%20Hill%20Rd%2C%20Plymouth%2C%20VT"}],
+    { date: "2026-12-27", title: "Raptors, covered bridges and ski rental pickup", places: ["vins","gorge","quecheebridge","taftsville","woodstockvillage","wfm","bcstore","totem"],
+    route: [{"label": "Today's route in Google Maps", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT%7CHistoric%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT%7CMiddle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT%7CBridgewater%20Corners%20Store%2C%205680%20US-4%2C%20Bridgewater%20Corners%2C%20VT%2005035"}],
     eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
     eat: [
       { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow." },
-      { id: "soupdog", meal: "Lunch on the route", note: "Quick and quirky, hidden behind Domenic's. Call ahead, since it may be tight for seven.", top: true },
-      { id: "ranchcamp", meal: "Lunch, earlier option", note: "Just before Woodstock village, if we are hungry before Killington." },
-      { id: "wfm", meal: "Groceries on the route", note: "Meat, cheese and bakery for villa dinners. Closed tomorrow." },
+      { id: "bcstore", meal: "Fast lunch on the route", note: "Fried chicken and potato wedges from an old country store, right where we turn south for Ludlow. Grab and go.", top: true },
+      { id: "wfm", meal: "Fastest lunch, plus groceries", note: "Sandwiches already made in the case. Also meat, cheese and bakery for villa dinners. Closed tomorrow." },
       { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5 in Windsor." },
       { id: "harpoon", meal: "Lunch", note: "Late lunch or an early dinner after the ski shop. Closes at 6:00 PM on Sundays." },
       { id: "artisanspark", meal: "Cook-in shopping", note: "Cheese, spirits and preserves next to Harpoon." },
@@ -254,10 +253,8 @@ const TRIP = {
       { time: "About 12:20 PM", status: "optional", text: "Taftsville Covered Bridge photo stop.", p: "taftsville" },
       { time: "About 12:35 PM", status: "optional", text: "Woodstock village and the Middle Covered Bridge.", p: "woodstockvillage" },
       { time: "About 12:55 PM", status: "optional", text: "Woodstock Farmers' Market for villa dinner supplies.", p: "wfm" },
-      { time: "About 1:45 PM", status: "optional", text: "Lunch at Soup Dog in Killington.", p: "soupdog" },
-      { time: "About 2:25 PM", status: "optional", text: "Pico, only if tomorrow's passes can be picked up today. Leave by 2:45.", p: "pico" },
-      { time: "About 3:05 PM", status: "optional", text: "Plymouth Artisan Cheese for samples. Skip it if we are running late.", p: "plymouthcheese" },
-      { time: "About 3:45 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. The rental counter closes at 5:00 PM.", p: "totem" }
+      { time: "About 1:20 PM", status: "optional", text: "Fast lunch at Bridgewater Corners Store: fried chicken and potato wedges.", p: "bcstore" },
+      { time: "About 2:20 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. The rental counter closes at 5:00 PM.", p: "totem" }
     ] },
     { date: "2026-12-28", title: "Pico, ski day 1", places: ["pico","longtrail"], eatNote: "Brownsville Butcher & Pantry, Windsor Station, Ramunto's and Woodstock Farmers' Market are listed as closed Mondays. Cook-in supplies need to be in the villa already.",
     eat: [
@@ -312,7 +309,7 @@ const TRIP = {
       { status: "backup", text: "If the weather is bad: wander Quechee or White River Junction.", p: "quechee" },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
-    { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["woodstockvillage","quechee","mabi","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
+    { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["woodstockvillage","plymouthcheese","quechee","mabi","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
     eat: [
       { id: "worthy", meal: "Early New Year's Eve dinner", note: "On US-4 just east of Woodstock village. Casual, loud and built for groups, with one of the best beer lists in the state. Go at opening and we are home by 7:00.", top: true },
       { id: "harpoon", meal: "Early New Year's Eve dinner", note: "Fifteen minutes from the villa, the shortest drive home of any option. New Year's Eve: open 11 AM to 8 PM, live music 5 to 8. Reserve for seven." },
@@ -334,7 +331,9 @@ const TRIP = {
       { status: "optional", text: "Quechee village on the way, about 15 minutes before Woodstock.", p: "quechee" },
       { status: "optional", text: "Carriage-road trails at Marsh-Billings-Rockefeller for a walk or snowshoe. Outdoors only; the buildings are closed for winter.", p: "mabi" },
       { status: "optional", text: "Meal in Woodstock. Options: Santé, Oakes & Evelyn, Cloudland Farm, Mon Vert Cafe.", p: "sante", warn: "Mon Vert Cafe is listed as closed on Thursdays. New Year's Eve tables go early, so reserve soon." },
-      { time: "About 3:15 PM", status: "optional", text: "Leave Woodstock for Killington, about 35 minutes west on US-4." },
+      { time: "About 12:45 PM", status: "optional", text: "Plymouth Artisan Cheese for samples, on the way to tubing.", p: "plymouthcheese" },
+      { time: "2:00 to 3:00 PM", status: "optional", text: "Snow tubing at Killington Tubing Park, on East Mountain Road across from the Grand Hotel. Not booked yet.", warn: "The park is due to open Dec 28 if conditions allow, so check before booking. You may have to walk back uphill between runs." },
+      { time: "About 3:15 PM", status: "optional", text: "If we skip tubing: leave Woodstock for Killington, about 35 minutes west on US-4." },
       { time: "4:00 to 6:00 PM", status: "optional", text: "Our New Year's Eve pick: Killington's K-1 Lodge. Free, with s'mores from 4:00, the groomer parade at 5:00 and fireworks right after. Eat before 5:00, when food may get limited. Back at the villa around 7:00." },
       { time: "7:00 to 10:00 PM", status: "backup", text: "If Killington falls through: Whaleback in Enfield, New Hampshire, about 40 minutes away. Fireworks at 9:00 PM. Call 603-448-5500 for the price first." },
       { time: "Evening", status: "confirmed", text: "Back to the villa early. Have the cars packed before we head out for the day, because we leave at about 4:15 AM." }
