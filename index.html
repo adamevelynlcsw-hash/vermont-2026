@@ -18,6 +18,7 @@
      Hours arrays run Sunday to Saturday.
      status: "confirmed" | "optional" | "backup"
      src:    "plan" (in the Wanderlog export) | "extra" (curated idea)
+     Optional per day: route: [{ label, url }] shows Google Maps route links.
      Food picker: each day has eat: [{ id, meal, note, top }] pointing at
      food places, plus an optional eatNote. Food places can carry
      kind ("sit" | "quick" | "shop" | "brew"), order (what to get) and
@@ -25,8 +26,8 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-12-26",
-  source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates from December 25",
+  updated: "2026-12-27",
+  source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates through December 27",
   start: "2026-12-26",
   end: "2027-01-01",
 
@@ -101,7 +102,7 @@ const TRIP = {
     ],
     rentals: [
       "Everyone's gear is reserved at Totem Pole Ski Shop in Ludlow for three days.",
-      "Pick up Sun Dec 27 at about 2:00 PM. Day-before pickup is free after 2:00 PM.",
+      "Pick up Sun Dec 27 at about 3:45 PM, before the 5:00 PM close. Day-before pickup is free after 2:00 PM.",
       "Return Wed Dec 30 by about 5:00 PM. Leave Pico by about 4:00 PM."
     ]
   },
@@ -225,9 +226,14 @@ const TRIP = {
       { time: "About 7:20 PM", status: "confirmed", text: "Check in at the resort. The front desk is staffed until 11:00 PM.", p: "resort" },
       { time: "Evening", status: "optional", text: "Takeout at the villa and an early night." }
     ] },
-    { date: "2026-12-27", title: "Raptors at VINS and ski rental pickup", places: ["vins","totem","cornishbridge","storrs"], eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
+    { date: "2026-12-27", title: "Raptors, covered bridges and ski rental pickup", places: ["vins","gorge","quecheebridge","taftsville","woodstockvillage","wfm","soupdog","pico","plymouthcheese","totem"],
+    route: [{"label": "Full route in Google Maps", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT%7CHistoric%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT%7CMiddle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT%7CSoup%20Dog%2C%202822%20Killington%20Rd%2C%20Killington%2C%20VT%7CPico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%7CPlymouth%20Artisan%20Cheese%2C%20106%20Messer%20Hill%20Rd%2C%20Plymouth%2C%20VT"}, {"label": "Part 1: VINS to lunch", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Soup%20Dog%2C%202822%20Killington%20Rd%2C%20Killington%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT%7CHistoric%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT%7CMiddle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT"}, {"label": "Part 2: lunch to the ski shop", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT&waypoints=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%7CPlymouth%20Artisan%20Cheese%2C%20106%20Messer%20Hill%20Rd%2C%20Plymouth%2C%20VT"}],
+    eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
     eat: [
-      { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow.", top: true },
+      { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow." },
+      { id: "soupdog", meal: "Lunch on the route", note: "Quick and quirky, hidden behind Domenic's. Call ahead, since it may be tight for seven.", top: true },
+      { id: "ranchcamp", meal: "Lunch, earlier option", note: "Just before Woodstock village, if we are hungry before Killington." },
+      { id: "wfm", meal: "Groceries on the route", note: "Meat, cheese and bakery for villa dinners. Closed tomorrow." },
       { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5 in Windsor." },
       { id: "harpoon", meal: "Lunch", note: "Late lunch or an early dinner after the ski shop. Closes at 6:00 PM on Sundays." },
       { id: "artisanspark", meal: "Cook-in shopping", note: "Cheese, spirits and preserves next to Harpoon." },
@@ -242,11 +248,16 @@ const TRIP = {
       { id: "maple", meal: "Dinner at the resort", note: "Zero driving." }
     ],
     items: [
-      { time: "10:15 AM to 12:15 PM", status: "confirmed", text: "VINS Nature Center in Quechee. Tickets are bought for all seven. Leave the villa about 9:40. The live raptor show is listed for 11:00 AM. Admission covers the exhibits and canopy walk; the evening Forest of Lights is a separate ticket.", p: "vins" },
-      { time: "About 12:15 PM", status: "optional", text: "Quick lunch in Quechee, then about 50 minutes to Ludlow." },
-      { time: "2:00 to 2:30 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Sunday rental hours are 7:30 AM to 5:00 PM.", p: "totem" },
-      { status: "optional", text: "If there is time after the pickup: a look around Windsor, Vermont and Cornish, New Hampshire." },
-      { status: "optional", text: "Storrs Hill Ski Area for a warm-up after the pickup.", p: "storrs", warn: "Sunday hours end at 5:00 PM and it is about an hour from Ludlow, so this is a short late-afternoon session, not an evening one." }
+      { time: "10:00 to 11:45 AM", status: "confirmed", text: "VINS Nature Center in Quechee. Tickets are bought for all seven. Leave the villa about 9:30. The live raptor show is listed for 11:00 AM.", p: "vins" },
+      { time: "About 11:50 AM", status: "optional", text: "Quechee Gorge: walk out on the bridge for the view.", p: "gorge" },
+      { time: "About 12:10 PM", status: "optional", text: "Quechee Covered Bridge photo stop.", p: "quecheebridge" },
+      { time: "About 12:20 PM", status: "optional", text: "Taftsville Covered Bridge photo stop.", p: "taftsville" },
+      { time: "About 12:35 PM", status: "optional", text: "Woodstock village and the Middle Covered Bridge.", p: "woodstockvillage" },
+      { time: "About 12:55 PM", status: "optional", text: "Woodstock Farmers' Market for villa dinner supplies.", p: "wfm" },
+      { time: "About 1:45 PM", status: "optional", text: "Lunch at Soup Dog in Killington.", p: "soupdog" },
+      { time: "About 2:25 PM", status: "optional", text: "Pico, only if tomorrow's passes can be picked up today. Leave by 2:45.", p: "pico" },
+      { time: "About 3:05 PM", status: "optional", text: "Plymouth Artisan Cheese for samples. Skip it if we are running late.", p: "plymouthcheese" },
+      { time: "About 3:45 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. The rental counter closes at 5:00 PM.", p: "totem" }
     ] },
     { date: "2026-12-28", title: "Pico, ski day 1", places: ["pico","longtrail"], eatNote: "Brownsville Butcher & Pantry, Windsor Station, Ramunto's and Woodstock Farmers' Market are listed as closed Mondays. Cook-in supplies need to be in the villa already.",
     eat: [
@@ -408,6 +419,12 @@ const TRIP = {
     { id: "gorge", name: "Quechee Gorge", type: "do", area: "Quechee", src: "extra", drive: "25 to 30 min",
       address: "5800 Woodstock Road, Hartford, VT 05047", wiki: "Quechee Gorge",
       blurb: "Why go: a 165-foot-deep gorge you can see from the US-4 bridge sidewalk in five minutes. Free, and half a mile from VINS." },
+    { id: "quecheebridge", name: "Quechee Covered Bridge", type: "do", area: "Quechee", src: "extra", drive: "25 to 30 min",
+      address: "Waterman Hill Road, Quechee, VT 05059", wiki: "Quechee, Vermont",
+      blurb: "Why go: a covered bridge beside a waterfall, two minutes from the gorge. Quick photo stop." },
+    { id: "taftsville", name: "Taftsville Covered Bridge", type: "do", area: "Woodstock", src: "extra", drive: "about 30 min",
+      address: "403 E Woodstock Road, Woodstock, VT 05091", wiki: "Taftsville Covered Bridge",
+      blurb: "Why go: a long red covered bridge from 1836, just off US-4 between Quechee and Woodstock. Quick photo stop." },
     { id: "cornishbridge", name: "Cornish-Windsor Covered Bridge", type: "do", area: "Windsor", src: "extra", drive: "10 to 15 min",
       address: "Bridge Street, Windsor, VT 05089", wiki: "Cornish–Windsor Covered Bridge",
       blurb: "Why go: one of the longest wooden covered bridges in the country, and you drive through it to New Hampshire. Quick photo stop." },
@@ -532,6 +549,20 @@ const TRIP = {
       hours: ["7:00 AM to 2:00 PM","7:00 AM to 2:00 PM","7:00 AM to 2:00 PM","7:00 AM to 2:00 PM","7:00 AM to 2:00 PM","7:00 AM to 2:00 PM","7:00 AM to 2:00 PM"],
       order: "The Sugar & Spice pancakes with their own maple syrup, and maple ice cream if there is room.",
       blurb: "Why go: breakfast and lunch inside a working sugarhouse, a few minutes beyond Pico on US-4. A good morning for anyone taking a ski day off. Expect a wait at holiday breakfast time." },
+    { id: "soupdog", kind: "quick", name: "Soup Dog", type: "food", area: "Killington", src: "extra", drive: "a short detour before Pico",
+      address: "2822 Killington Road, Killington, VT 05751", phone: "802-353-9277",
+      order: "A soup and hot dog combo.",
+      hours: ["11:00 AM to 5:00 PM","Closed","Closed","Closed","11:00 AM to 5:00 PM","11:00 AM to 5:00 PM","11:00 AM to 5:00 PM"],
+      blurb: "Why go: homemade soup and creative hot dogs, hidden behind Domenic's. Small, so call ahead for seven." },
+    { id: "ranchcamp", kind: "sit", name: "Ranch Camp Woodstock", type: "food", area: "Woodstock", src: "extra", drive: "about 25 min",
+      address: "431 Woodstock Road, Woodstock, VT 05091", phone: "802-457-1561",
+      order: "Tacos or a burger.",
+      hours: ["11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM", "11:00 AM to 9:00 PM"],
+      blurb: "Why go: a bike shop that serves burgers and tacos, on US-4 just before the village." },
+    { id: "plymouthcheese", kind: "shop", name: "Plymouth Artisan Cheese", type: "food", area: "Plymouth", src: "extra", drive: "just off the Pico to Ludlow drive",
+      address: "106 Messer Hill Road, Plymouth, VT 05056", phone: "802-672-3650",
+      order: "Try the free samples, then buy a block for the villa.",
+      blurb: "Why go: a working cheese factory dating to 1890. Sources list winter hours as either 10:00 to 4:00 or 11:00 to 5:00, so arrive between 11:00 and 4:00." },
     { id: "wfm", kind: "shop", name: "Woodstock Farmers' Market", type: "food", area: "Woodstock", src: "extra", drive: "about 30 min, on the Pico drive",
       address: "979 Woodstock Road, Woodstock, VT 05091", phone: "802-457-3658",
       order: "Grab-and-go sandwiches, a prepared dinner, a pie from the bakehouse and local cheese.",
@@ -955,6 +986,7 @@ function renderDays(){
     const hrs=(d.places||[]).map(id=>P[id]).filter(p=>p&&p.hours).map(p=>{const h=hoursOn(p,d.date);return `<div><button class="linkbtn" data-go="explore:place-${p.id}">${esc(p.name)}</button><span class="${isClosed(h)?"closed":""}">${esc(h)}</span></div>`;}).join("");
     return `<article class="day${d.date===t?" today":""}" id="day-${d.date}">
       <div class="sign"><span class="dow">${esc(short(d.date))}</span><span class="ttl">${esc(d.title)}</span></div>
+      ${d.route?`<p class="route" style="margin:0 0 12px">${d.route.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("<br>")}</p>`:""}
       <ul class="items">${d.items.map(i=>`<li>${mk(i.status)}<div>${i.time?`<span class="when">${esc(i.time)}</span>`:""}${esc(i.text)}${i.p&&P[i.p]?` <button class="linkbtn" data-go="explore:place-${i.p}">${esc(P[i.p].type==="travel"||P[i.p].type==="stay"?"Address and directions":"Details")}</button>`:""}${i.warn?`<span class="warn"><b>Heads up.</b> ${esc(i.warn)}</span>`:""}</div></li>`).join("")}</ul>
       ${eatBlock(d,t)}
       ${hrs?`<div class="dayhours"><b>Listed hours this ${DOW[d0(d.date).getDay()]}</b>${hrs}</div>`:""}
