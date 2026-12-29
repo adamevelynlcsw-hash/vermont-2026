@@ -667,14 +667,15 @@ const TRIP = {
   snow: {
     /* optional second-opinion block: set until (last date shown) and clear when stale */
     outlook: {
-      until: "2026-12-30", checked: "Weather Service forecast from Sun Dec 27, 2:31 PM. Weather app from 8:40 AM. Both are for the Killington area.",
-      alert: "Winter Weather Advisory (lowered from a Winter Storm Watch). Snow is still likely Monday through Tuesday midday, so check roads before driving.",
+      until: "2027-01-01", checked: "National Weather Service forecast from Tue Dec 29, 1:29 AM. Dec 29 and 30 are for the Killington area; Dec 31 and Jan 1 are for Brownsville.",
+      alert: "Winter Weather Advisory today. Check roads before driving.",
       days: [
-        { day: "Mon Dec 28", app: "9.95 in", nws: "3 to 5 in, plus 4 to 8 in overnight", temp: "34 / 32", note: "Snow from mid-morning, maybe a wet mix. Gusts to 33 mph, stronger overnight." },
-        { day: "Tue Dec 29", app: "4.87 in", nws: "1 to 2 in", temp: "32 / 25", note: "Fresh snow from overnight. Easing by late morning." },
-        { day: "Wed Dec 30", app: "2.93 in", nws: "a few snow showers", temp: "25 / 21", note: "Coldest ski day." }
+        { day: "Tue Dec 29", nws: "4 to 8 in possible overnight, about 1 in more today and 1 in tonight", temp: "29 / 20", note: "Snow mostly before 10 AM. Northwest wind 14 to 21 mph." },
+        { day: "Wed Dec 30", nws: "2 to 4 in", temp: "23 / 14", note: "Snow mainly before 2 PM. Coldest ski day. Gusts to 24 mph." },
+        { day: "Thu Dec 31", nws: "none listed", temp: "32 / 18", note: "Brownsville: mostly sunny, then partly cloudy and calm overnight." },
+        { day: "Fri Jan 1", nws: "none listed", temp: "34 / 20", note: "Brownsville: partly sunny. About 18 degrees for the early drive out, so watch for icy spots." }
       ],
-      take: "Wet snow Monday, the freshest snow Tuesday, the coldest snow Wednesday."
+      take: "Fresh snow both remaining ski days. Dry for New Year's Eve."
     },
     name: "Pico Mountain",
     lat: 43.6614, lon: -72.8431, elevation_m: 1209,
@@ -1275,7 +1276,7 @@ function toIn(v,u){ if(v==null||isNaN(v)) return null; u=String(u||"").toLowerCa
   if(u==="m") return v*39.3701; if(u==="cm") return v/2.54; if(u==="mm") return v/25.4; if(u==="ft") return v*12; return v; }
 const fmtIn = x => x==null ? "–" : (x<0.05 ? "0" : x<1 ? x.toFixed(1) : String(Math.round(x)));
 function outlookHTML(){ const o=SN.outlook; if(!o||new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"})>o.until) return "";
-  return `<div class="snow-outlook" style="border-top:1px solid #bcd3de;margin-top:12px;padding-top:10px"><p style="margin:0 0 6px"><b>${esc(o.alert)}</b></p><ul style="margin:0;padding-left:18px">${o.days.map(d=>`<li style="margin-bottom:6px"><b>${esc(d.day)}</b>, ${esc(d.temp)}°F<br>Weather app: ${esc(d.app)}. Weather Service: ${esc(d.nws)}.<br>${esc(d.note)}</li>`).join("")}</ul><p style="margin:6px 0 0">${esc(o.take)}</p><p class="small" style="margin:4px 0 0">${esc(o.checked)}</p></div>`; }
+  return `<div class="snow-outlook" style="border-top:1px solid #bcd3de;margin-top:12px;padding-top:10px"><p style="margin:0 0 6px"><b>${esc(o.alert)}</b></p><ul style="margin:0;padding-left:18px">${o.days.map(d=>`<li style="margin-bottom:6px"><b>${esc(d.day)}</b>, ${esc(d.temp)}°F<br>${d.app?`Weather app: ${esc(d.app)}. `:""}Snow: ${esc(d.nws)}.<br>${esc(d.note)}</li>`).join("")}</ul><p style="margin:6px 0 0">${esc(o.take)}</p><p class="small" style="margin:4px 0 0">${esc(o.checked)}</p></div>`; }
 function snowHTML(){
   const head=`<div class="snow-top"><h3>Snow at ${esc(SN.name)}</h3><span class="small">${esc(SN.elevation_label)}</span></div>`;
   const links=outlookHTML()+`<p class="small" style="margin:8px 0 0"><a href="${esc(SN.report)}" target="_blank" rel="noopener">Pico's snow report (trails and lifts open)</a> &nbsp; <a href="${esc(SN.nws)}" target="_blank" rel="noopener">National Weather Service forecast</a></p>`;
