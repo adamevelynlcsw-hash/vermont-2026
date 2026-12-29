@@ -18,6 +18,7 @@
      Hours arrays run Sunday to Saturday.
      status: "confirmed" | "optional" | "backup"
      src:    "plan" (in the Wanderlog export) | "extra" (curated idea)
+     Optional per day: photos: [{ src, alt }] shows our own trip photos.
      Optional per day: route: [{ label, url }] shows Google Maps route links.
      Food picker: each day has eat: [{ id, meal, note, top }] pointing at
      food places, plus an optional eatNote. Food places can carry
@@ -257,7 +258,9 @@ const TRIP = {
       { time: "About 2:10 PM", status: "optional", text: "Pico: pick up our passes and look around. Everyone comes along, and Johnny brings his military ID. Ticket windows are listed open until 4:30 PM. Leave by 4:00.", p: "pico" },
       { time: "3:45 to 4:30 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Open until 6:00 PM today.", p: "totem" }
     ] },
-    { date: "2026-12-28", title: "Pico, ski day 1", places: ["pico","wfm"], eatNote: "Dinner is set: lasagna at the villa, with dessert from Woodstock Farmers' Market. No need to pick a restaurant tonight.",
+    { date: "2026-12-28", title: "Pico, ski day 1",
+    photos: [{ src: "photos/dec28-1.jpg", alt: "Group selfie in falling snow at Pico" }, { src: "photos/dec28-2.jpg", alt: "Three of us beside frosted trees on the mountain" }, { src: "photos/dec28-3.jpg", alt: "Lined up with skis and snowboards" }, { src: "photos/dec28-4.jpg", alt: "Ready to ride, boards and skis in hand" }, { src: "photos/dec28-5.jpg", alt: "On skis on the beginner slope" }],
+    places: ["pico"], eatNote: "Dinner is set: lasagna at the villa, with dessert from Woodstock Farmers' Market. No need to pick a restaurant tonight.",
     eat: [
       { id: "bcstore", meal: "Breakfast on the drive", note: "On US-4 about 15 minutes before Pico. Breakfast sandwiches and coffee without leaving the route.", top: true },
       { id: "sugarspice", meal: "Breakfast or lunch", note: "Five minutes past Pico. Best for anyone sitting out the morning, or a late breakfast after the pass pickup. Closes at 2:00 PM." },
@@ -777,6 +780,8 @@ details.eat>summary .n{font-family:var(--body);font-weight:500;font-size:14.5px;
 details.eat>summary::after{content:"+";margin-left:auto;font-size:28px;line-height:1;font-weight:500}
 details.eat[open]>summary::after{content:"\2212"}
 .eatbody{padding:12px 16px 4px}
+.dayphotos{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:0 16px;margin:12px 0 16px}
+.dayphotos img{display:block;width:100%;height:auto;border-radius:6px}
 .eatnote{margin:0 0 12px;font-size:15px;background:var(--warnbg);color:var(--warn);border-left:4px solid #e0a020;padding:6px 10px;border-radius:0 6px 6px 0}
 .eatf{margin:0 0 6px;gap:6px}
 .eatf .chip{padding:5px 12px;font-size:15px}
@@ -998,6 +1003,7 @@ function renderDays(){
       <div class="sign"><span class="dow">${esc(short(d.date))}</span><span class="ttl">${esc(d.title)}</span></div>
       ${d.route?`<p class="route" style="margin:0 0 12px">${d.route.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("<br>")}</p>`:""}
       <ul class="items">${d.items.map(i=>`<li>${mk(i.status)}<div>${i.time?`<span class="when">${esc(i.time)}</span>`:""}${esc(i.text)}${i.p&&P[i.p]?` <button class="linkbtn" data-go="explore:place-${i.p}">${esc(P[i.p].type==="travel"||P[i.p].type==="stay"?"Address and directions":"Details")}</button>`:""}${i.warn?`<span class="warn"><b>Heads up.</b> ${esc(i.warn)}</span>`:""}</div></li>`).join("")}</ul>
+      ${d.photos?`<div class="dayphotos">${d.photos.map(x=>`<a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></a>`).join("")}</div>`:""}
       ${eatBlock(d,t)}
       ${hrs?`<div class="dayhours"><b>Listed hours this ${DOW[d0(d.date).getDay()]}</b>${hrs}</div>`:""}
     </article>`;}).join("");
