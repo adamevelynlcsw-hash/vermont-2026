@@ -27,7 +27,7 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-12-28",
+  updated: "2026-12-29",
   source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates through December 28",
   start: "2026-12-26",
   end: "2027-01-01",
@@ -290,6 +290,7 @@ const TRIP = {
       { id: "frazers", meal: "Dinner", note: "Diner in Windsor, open until 8:00 PM." }
     ],
     items: [
+      { time: "Morning report", status: "confirmed", text: "Pico's report, posted 5:18 AM: 5 in of new snow overnight, 8 in for the storm. 3 of 7 lifts scheduled, 8:30 AM to 4:00 PM: Summit Express Quad, Golden Express Quad and Bonanza Carpet I. 5 runs open, all groomed: 2 green (Bonanza 1 and GLM) and 3 blue (Fools Gold, Lower Pike and Forty-Niner). Fresh corduroy with packed powder and softer snow, thin in spots along the trail edges. Upper mountain: high 28°F, snow mainly before noon. Pico expects the wind to ease around noon.", warn: "Winter Weather Advisory until 7:00 PM. Gusts to 43 mph on the upper mountain. Road conditions not confirmed, so check newengland511.org and allow extra time." },
       { time: "Early", status: "confirmed", text: "Second day at Pico Mountain. Same drive: about 50 to 55 minutes on US-4 through Woodstock.", p: "pico" },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
@@ -668,11 +669,11 @@ const TRIP = {
   snow: {
     /* optional second-opinion block: set until (last date shown) and clear when stale */
     outlook: {
-      until: "2027-01-01", checked: "National Weather Service forecast from Tue Dec 29, 1:29 AM. Dec 29 and 30 are for the Killington area; Dec 31 and Jan 1 are for Brownsville.",
-      alert: "Winter Weather Advisory today. Check roads before driving.",
+      until: "2027-01-01", checked: "Dec 29 and 30: National Weather Service forecast from Tue Dec 29, 5:19 AM, for upper Pico (3,419 ft, near Killington Peak) and lower Pico (2,133 ft). Dec 31 and Jan 1: the 1:29 AM forecast for Brownsville.",
+      alert: "Winter Weather Advisory until 7:00 PM today (Tue Dec 29). Check roads before driving.",
       days: [
-        { day: "Tue Dec 29", nws: "4 to 8 in possible overnight, about 1 in more today and 1 in tonight", temp: "29 / 20", note: "Snow mostly before 10 AM. Northwest wind 14 to 21 mph." },
-        { day: "Wed Dec 30", nws: "2 to 4 in", temp: "23 / 14", note: "Snow mainly before 2 PM. Coldest ski day. Gusts to 24 mph." },
+        { day: "Tue Dec 29", nws: "less than 1 in more today, about 1 in tonight after 3 AM", temp: "28 / 16", note: "Upper mountain. Snow mainly before noon. Northwest wind 28 to 33 mph, gusts to 43. Lower Pico: 31 / 20, wind 14 to 21 mph." },
+        { day: "Wed Dec 30", nws: "2 to 4 in", temp: "20 / 11", note: "Upper mountain. Snow mainly before 2 PM. Coldest ski day. Gusts to 31 mph. Lower Pico: 23 / 14, gusts to 24 mph." },
         { day: "Thu Dec 31", nws: "none listed", temp: "32 / 18", note: "Brownsville: mostly sunny, then partly cloudy and calm overnight." },
         { day: "Fri Jan 1", nws: "none listed", temp: "34 / 20", note: "Brownsville: partly sunny. About 18 degrees for the early drive out, so watch for icy spots." }
       ],
