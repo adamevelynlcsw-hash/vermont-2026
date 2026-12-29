@@ -275,7 +275,9 @@ const TRIP = {
       { time: "On the way home", status: "confirmed", text: "Anna stopped at Woodstock Farmers' Market for dessert.", p: "wfm" },
       { time: "Evening", status: "confirmed", text: "Lasagna dinner at the villa, then dessert.", p: "resort" }
     ] },
-    { date: "2026-12-29", title: "Pico, ski day 2", places: ["pico","longtrail"], eatNote: "The Maple Kitchen, Windsor Station and Ramunto's are listed as closed Tuesdays.",
+    { date: "2026-12-29", title: "Pico, ski day 2",
+    route: [{"label": "Paved route to Pico (VT-44, VT-106, US-4)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Kedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT%7CWoodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT"}, {"label": "Paved route back to the villa (US-4, VT-106, VT-44)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&destination=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&waypoints=Woodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT%7CKedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT"}],
+    places: ["pico","longtrail"], eatNote: "The Maple Kitchen, Windsor Station and Ramunto's are listed as closed Tuesdays.",
     eat: [
       { id: "wfm", meal: "Groceries on the drive home", note: "On US-4 in West Woodstock, right on the way back. Prepared dinners, sandwiches and a butcher counter, so tonight's cook-in can be heat-and-eat.", top: true },
       { id: "bcstore", meal: "Breakfast on the drive", note: "Same quick stop as Monday." },
@@ -291,7 +293,9 @@ const TRIP = {
       { time: "Early", status: "confirmed", text: "Second day at Pico Mountain. Same drive: about 50 to 55 minutes on US-4 through Woodstock.", p: "pico" },
       { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
     ] },
-    { date: "2026-12-30", title: "Pico, ski day 3, and gear goes back", places: ["pico","totem","simonpearce","quechee","wrj"], eatNote: "Homestyle, Outer Limits, The Downtown Grocery, The Loft Tavern and The Maple Kitchen are listed as closed Wednesdays. Gear is due back in Ludlow by 5:00 PM, so dinner in Ludlow or Proctorsville saves a trip.",
+    { date: "2026-12-30", title: "Pico, ski day 3, and gear goes back",
+    route: [{"label": "Paved route to Pico (VT-44, VT-106, US-4)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Kedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT%7CWoodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT"}],
+    places: ["pico","totem","simonpearce","quechee","wrj"], eatNote: "Homestyle, Outer Limits, The Downtown Grocery, The Loft Tavern and The Maple Kitchen are listed as closed Wednesdays. Gear is due back in Ludlow by 5:00 PM, so dinner in Ludlow or Proctorsville saves a trip.",
     eat: [
       { id: "mojo", meal: "Dinner after the gear return", note: "Two minutes from the ski shop and open from 4:00 PM. The room is small, so call ahead for seven or take it back to the villa.", top: true },
       { id: "nonnos", meal: "Dinner after the gear return", note: "Italian next to the ski shop. Open all day." },
