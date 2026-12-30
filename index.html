@@ -27,7 +27,7 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates through December 28",
   start: "2026-12-26",
   end: "2027-01-01",
@@ -310,6 +310,7 @@ const TRIP = {
       { id: "kingarthur", meal: "Bad-weather day", note: "Bakery cafe in Norwich." }
     ],
     items: [
+      { time: "Morning report", status: "confirmed", text: "Pico's report, posted 5:26 AM: 1 in of new snow overnight, 12 in over 48 hours. 3 of 7 lifts scheduled, 8:30 AM to 4:00 PM: Summit Express Quad (delayed), Golden Express Quad and Bonanza Carpet I. 5 runs open, all groomed: 2 green (Bonanza 1 and GLM) and 3 blue (Fools Gold, Lower Pike and Forty-Niner). Colors are from yesterday's check. Groomed surfaces with plenty of soft snow. Mid-teens at the summit, low 20s at the base, wind about 15 mph up top, light snow showers possible all day.", warn: "The Summit Express Quad is opening late because of icing, with no time given as of 5:55 AM. Road conditions not confirmed, so check newengland511.org and allow extra time." },
       { time: "Early", status: "confirmed", text: "Third day at Pico Mountain.", p: "pico" },
       { time: "About 4:00 PM", status: "confirmed", text: "Leave Pico. Leaving a little earlier gives some slack for the gear return." },
       { time: "By 5:00 PM", status: "confirmed", text: "Return all rentals to Totem Pole Ski Shop in Ludlow, about 30 minutes from Pico.", p: "totem" },
@@ -669,15 +670,12 @@ const TRIP = {
   snow: {
     /* optional second-opinion block: set until (last date shown) and clear when stale */
     outlook: {
-      until: "2027-01-01", checked: "Dec 29 and 30: National Weather Service forecast from Tue Dec 29, 5:19 AM, for upper Pico (3,419 ft, near Killington Peak) and lower Pico (2,133 ft). Dec 31 and Jan 1: the 1:29 AM forecast for Brownsville.",
-      alert: "Winter Weather Advisory until 7:00 PM today (Tue Dec 29). Check roads before driving.",
+      until: "2026-12-30", checked: "Pico's own report for the summit (3,967 ft) and base (2,000 ft), posted Wed Dec 30, 5:26 to 5:55 AM. The National Weather Service mountain forecast could not be opened this morning.",
+      alert: "Icing is delaying the Summit Express Quad this morning. Weather advisories and roads not confirmed, so check newengland511.org.",
       days: [
-        { day: "Tue Dec 29", nws: "less than 1 in more today, about 1 in tonight after 3 AM", temp: "28 / 16", note: "Upper mountain. Snow mainly before noon. Northwest wind 28 to 33 mph, gusts to 43. Lower Pico: 31 / 20, wind 14 to 21 mph." },
-        { day: "Wed Dec 30", nws: "2 to 4 in", temp: "20 / 11", note: "Upper mountain. Snow mainly before 2 PM. Coldest ski day. Gusts to 31 mph. Lower Pico: 23 / 14, gusts to 24 mph." },
-        { day: "Thu Dec 31", nws: "none listed", temp: "32 / 18", note: "Brownsville: mostly sunny, then partly cloudy and calm overnight." },
-        { day: "Fri Jan 1", nws: "none listed", temp: "34 / 20", note: "Brownsville: partly sunny. About 18 degrees for the early drive out, so watch for icy spots." }
+        { day: "Wed Dec 30", app: "not rechecked today", nws: "Weather Service not rechecked today; Pico expects up to 1 in this morning", temp: "mid-teens at the summit, low 20s at the base", note: "From Pico's report: light snow showers possible all day. Wind about 15 mph at the summit and 10 mph at the base." }
       ],
-      take: "Fresh snow both remaining ski days. Dry for New Year's Eve."
+      take: "Cold, with lighter wind than yesterday and 12 in of snow in the past 48 hours. Leave Pico by about 4:00 PM for the gear return."
     },
     name: "Pico Mountain",
     lat: 43.6614, lon: -72.8431, elevation_m: 1209,
