@@ -27,7 +27,7 @@
      ===================================================================== -->
 <script id="trip-data">
 const TRIP = {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates through December 28",
   start: "2026-12-26",
   end: "2027-01-01",
@@ -93,7 +93,7 @@ const TRIP = {
 
   ski: {
     mountain: "pico",
-    days: "Mon Dec 28, Tue Dec 29, Wed Dec 30",
+    days: "Mon Dec 28, Wed Dec 30, Thu Dec 31",
     facts: [
       "Six of us have 3-day P-Days passes. They are tied to each person and cannot be swapped. Pick them up at Pico first thing Monday.",
       "Johnny has his own military passes for the same three days, so all seven of us are set.",
@@ -104,7 +104,7 @@ const TRIP = {
     rentals: [
       "Everyone's gear is reserved at Totem Pole Ski Shop in Ludlow for three days.",
       "Pick up Sun Dec 27 between 3:45 and 4:30 PM. Day-before pickup is free after 2:00 PM.",
-      "Return Wed Dec 30 by about 5:00 PM. Leave Pico by about 4:00 PM."
+      "Anna and Lily's gear is already back. The rest goes back Thu Dec 31 after skiing."
     ]
   },
 
@@ -275,78 +275,37 @@ const TRIP = {
       { time: "On the way home", status: "confirmed", text: "Anna stopped at Woodstock Farmers' Market for dessert.", p: "wfm" },
       { time: "Evening", status: "confirmed", text: "Lasagna dinner at the villa, then dessert.", p: "resort" }
     ] },
-    { date: "2026-12-29", title: "Pico, ski day 2",
-    route: [{"label": "Paved route to Pico (VT-44, VT-106, US-4)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Kedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT%7CWoodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT"}, {"label": "Paved route back to the villa (US-4, VT-106, VT-44)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&destination=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&waypoints=Woodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT%7CKedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT"}],
-    places: ["pico","longtrail"], eatNote: "The Maple Kitchen, Windsor Station and Ramunto's are listed as closed Tuesdays.",
-    eat: [
-      { id: "wfm", meal: "Groceries on the drive home", note: "On US-4 in West Woodstock, right on the way back. Prepared dinners, sandwiches and a butcher counter, so tonight's cook-in can be heat-and-eat.", top: true },
-      { id: "bcstore", meal: "Breakfast on the drive", note: "Same quick stop as Monday." },
-      { id: "sugarspice", meal: "Breakfast or lunch", note: "Five minutes past Pico. Closes at 2:00 PM." },
-      { id: "butcher", meal: "Groceries", note: "Open until 7:00 PM, so it works if we leave Pico by 5:30." },
-      { id: "oakes", meal: "Dinner on the drive home", note: "Woodstock. Dinner from 5:00 PM." },
-      { id: "sante", meal: "Dinner on the drive home", note: "Woodstock village. Reserve for seven." },
-      { id: "publichouse", meal: "Dinner on the drive home", note: "Ten minutes off US-4 in Quechee." },
-      { id: "longtrail", meal: "On the drive home", note: "Brewpub on US-4, listed as open until 6:00 PM." },
-      { id: "frazers", meal: "Dinner", note: "Diner in Windsor, open until 8:00 PM." }
-    ],
+    { date: "2026-12-29", title: "Woodstock day", places: ["woodstockvillage","ranchcamp"],
     items: [
-      { time: "Morning report", status: "confirmed", text: "Pico's report, posted 5:18 AM: 5 in of new snow overnight, 8 in for the storm. 3 of 7 lifts scheduled, 8:30 AM to 4:00 PM: Summit Express Quad, Golden Express Quad and Bonanza Carpet I. 5 runs open, all groomed: 2 green (Bonanza 1 and GLM) and 3 blue (Fools Gold, Lower Pike and Forty-Niner). Fresh corduroy with packed powder and softer snow, thin in spots along the trail edges. Upper mountain: high 28°F, snow mainly before noon. Pico expects the wind to ease around noon.", warn: "Winter Weather Advisory until 7:00 PM. Gusts to 43 mph on the upper mountain. Road conditions not confirmed, so check newengland511.org and allow extra time." },
-      { time: "Early", status: "confirmed", text: "Second day at Pico Mountain. Same drive: about 50 to 55 minutes on US-4 through Woodstock.", p: "pico" },
-      { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
+      { status: "confirmed", text: "Done: a day in Woodstock village instead of skiing.", p: "woodstockvillage" },
+      { time: "Lunch", status: "confirmed", text: "Done: lunch at Ranch Camp in Woodstock.", p: "ranchcamp" },
+      { time: "Evening", status: "confirmed", text: "Done: dinner at the villa.", p: "resort" }
     ] },
-    { date: "2026-12-30", title: "Pico, ski day 3, and gear goes back",
+    { date: "2026-12-30", title: "Pico, ski day 2",
     route: [{"label": "Paved route to Pico (VT-44, VT-106, US-4)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Kedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT%7CWoodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT"}],
-    places: ["pico","totem","simonpearce","quechee","wrj"], eatNote: "Homestyle, Outer Limits, The Downtown Grocery, The Loft Tavern and The Maple Kitchen are listed as closed Wednesdays. Gear is due back in Ludlow by 5:00 PM, so dinner in Ludlow or Proctorsville saves a trip.",
-    eat: [
-      { id: "mojo", meal: "Dinner after the gear return", note: "Two minutes from the ski shop and open from 4:00 PM. The room is small, so call ahead for seven or take it back to the villa.", top: true },
-      { id: "nonnos", meal: "Dinner after the gear return", note: "Italian next to the ski shop. Open all day." },
-      { id: "singletons", meal: "Groceries on the way home", note: "On Route 131 heading back. Listed as open until 7:00 PM." },
-      { id: "bcstore", meal: "Breakfast on the drive", note: "Same quick stop on US-4." },
-      { id: "sugarspice", meal: "Breakfast or lunch", note: "Five minutes past Pico. Closes at 2:00 PM." },
-      { id: "phnompenh", meal: "Bad-weather day", note: "If we skip skiing and wander White River Junction." },
-      { id: "bigfattys", meal: "Bad-weather day", note: "Barbecue in White River Junction." },
-      { id: "tuckerbox", meal: "Bad-weather day", note: "Turkish cafe in White River Junction." },
-      { id: "simonpearce", meal: "Bad-weather day", note: "Lunch above the waterfall in Quechee. Reserve." },
-      { id: "kingarthur", meal: "Bad-weather day", note: "Bakery cafe in Norwich." }
-    ],
+    places: ["pico"],
     items: [
-      { time: "Morning report", status: "confirmed", text: "Pico's report, posted 5:26 AM: 1 in of new snow overnight, 12 in over 48 hours. 3 of 7 lifts scheduled, 8:30 AM to 4:00 PM: Summit Express Quad (delayed), Golden Express Quad and Bonanza Carpet I. 5 runs open, all groomed: 2 green (Bonanza 1 and GLM) and 3 blue (Fools Gold, Lower Pike and Forty-Niner). Colors are from yesterday's check. Groomed surfaces with plenty of soft snow. Mid-teens at the summit, low 20s at the base, wind about 15 mph up top, light snow showers possible all day.", warn: "The Summit Express Quad is opening late because of icing, with no time given as of 5:55 AM. Road conditions not confirmed, so check newengland511.org and allow extra time." },
-      { time: "Early", status: "confirmed", text: "Third day at Pico Mountain.", p: "pico" },
-      { time: "About 4:00 PM", status: "confirmed", text: "Leave Pico. Leaving a little earlier gives some slack for the gear return." },
-      { time: "By 5:00 PM", status: "confirmed", text: "Return all rentals to Totem Pole Ski Shop in Ludlow, about 30 minutes from Pico.", p: "totem" },
-      { status: "backup", text: "If the weather is bad: Simon Pearce glassblowing and restaurant.", p: "simonpearce" },
-      { status: "backup", text: "If the weather is bad: wander Quechee or White River Junction.", p: "quechee" },
-      { time: "Night before", status: "confirmed", text: "Check newengland511.org for road conditions." }
+      { time: "Early", status: "confirmed", text: "Done: second ski day at Pico Mountain.", p: "pico" },
+      { time: "Evening", status: "confirmed", text: "Done: dinner at the villa.", p: "resort" }
     ] },
-    { date: "2026-12-31", title: "Woodstock day and New Year's Eve", places: ["woodstockvillage","plymouthcheese","quechee","mabi","monvert","sante","oakes","cloudland"], eatNote: "New Year's Eve hours are not posted yet for most of these, and tables for seven go early. Call before driving. Mon Vert Cafe is listed as closed Thursdays.",
+    { date: "2026-12-31", title: "Last ski day, Anna and Lily's day out, and New Year's Eve", places: ["pico","totem","simonpearce","artisanspark","pathoflife","cornishbridge","gorge","kingarthur","harpoon","butcher"], eatNote: "Lunch ideas for Anna and Lily. Hours are the regular listings, not confirmed for New Year's Eve, so call before driving.",
     eat: [
-      { id: "worthy", meal: "Early New Year's Eve dinner", note: "On US-4 just east of Woodstock village. Casual, loud and built for groups, with one of the best beer lists in the state. Go at opening and we are home by 7:00.", top: true },
-      { id: "harpoon", meal: "Early New Year's Eve dinner", note: "Fifteen minutes from the villa, the shortest drive home of any option. New Year's Eve: open 11 AM to 8 PM, live music 5 to 8. Reserve for seven." },
-      { id: "windsorstation", meal: "Early New Year's Eve dinner", note: "Opens 4:00 PM in Windsor. Reserve for seven." },
-      { id: "sante", meal: "Lunch or dinner", note: "Thursday lunch 12:00 to 3:00 PM fits the Woodstock day." },
-      { id: "oakes", meal: "Breakfast or dinner", note: "Breakfast before the village, or dinner from 5:00 PM." },
-      { id: "angkor", meal: "Dinner", note: "Cambodian and Thai in Woodstock, for a change from pub food. Reported as reservation-only." },
-      { id: "ramuntos", meal: "Early dinner", note: "Ten minutes west of Woodstock. Opens 3:00 PM on Thursdays." },
-      { id: "skunk", meal: "Dinner near the villa", note: "Ten minutes from the villa. Call about New Year's Eve." },
-      { id: "wfm", meal: "Cook-in supplies", note: "Prepared food, cheese and dessert for a New Year's Eve spread at the villa." },
-      { id: "sugarbush", meal: "Cheese and maple", note: "Free tastings. Daylight and dry roads only." },
-      { id: "butcher", meal: "Cook-in supplies", note: "Steaks and sausages for the last night. Open until 7:00 PM." },
-      { id: "simonpearce", meal: "Lunch", note: "Quechee, if the day drifts east." },
-      { id: "publichouse", meal: "Lunch or early dinner", note: "By the Quechee covered bridge." },
-      { id: "maple", meal: "Dinner at the resort", note: "Zero driving on New Year's Eve." }
+      { id: "simonpearce", meal: "Lunch", note: "Table over the falls in Quechee. Order the Vermont cheddar soup. Call for a table.", top: true },
+      { id: "harpoon", meal: "Lunch", note: "Fifteen minutes from the villa. Burgers and brewery-only taps. Listed 11 AM to 8 PM." },
+      { id: "butcher", meal: "Lunch or a board for tonight", note: "Three minutes away. Roast beef sandwich or smoked wings, and cheese and charcuterie for the villa. Listed 7 AM to 7 PM." },
+      { id: "kingarthur", meal: "Lunch", note: "Sandwiches on house bread and a pastry. Cafe listed until 4:00 PM." }
     ],
     items: [
-      { status: "confirmed", text: "Small-town day: Woodstock village shops and the Middle Covered Bridge.", p: "woodstockvillage" },
-      { status: "optional", text: "Quechee village on the way, about 15 minutes before Woodstock.", p: "quechee" },
-      { status: "optional", text: "Carriage-road trails at Marsh-Billings-Rockefeller for a walk or snowshoe. Outdoors only; the buildings are closed for winter.", p: "mabi" },
-      { status: "optional", text: "Meal in Woodstock. Options: Santé, Oakes & Evelyn, Cloudland Farm, Mon Vert Cafe.", p: "sante", warn: "Mon Vert Cafe is listed as closed on Thursdays. New Year's Eve tables go early, so reserve soon." },
-      { time: "About 12:45 PM", status: "optional", text: "Plymouth Artisan Cheese for samples, on the way to tubing.", p: "plymouthcheese" },
-      { time: "2:00 to 3:00 PM", status: "optional", text: "Snow tubing at Killington Tubing Park, on East Mountain Road across from the Grand Hotel. Not booked yet.", warn: "Opened Dec 28 with six lanes. No lift until at least Jan 3, so you walk back uphill after every run. One-hour sessions, $27 ahead or $32 same day, plus tax." },
-      { time: "11:00 AM to 5:00 PM", status: "backup", text: "Other tubing choice: Jackson Gore at Okemo in Ludlow, a four-lane hill beside a carpet lift. No ski boots.", warn: "Listed for today, but call 802-228-1600 first to confirm it is running." },
-      { time: "About 3:15 PM", status: "optional", text: "If we skip tubing: leave Woodstock for Killington, about 35 minutes west on US-4." },
-      { time: "4:00 to 6:00 PM", status: "optional", text: "Our New Year's Eve pick: Killington's K-1 Lodge. Free, with s'mores from 4:00, the groomer parade at 5:00 and fireworks right after. Eat before 5:00, when food may get limited. Back at the villa around 7:00." },
-      { time: "7:00 to 10:00 PM", status: "backup", text: "If Killington falls through: Whaleback in Enfield, New Hampshire, about 40 minutes away. Fireworks at 9:00 PM. Call 603-448-5500 for the price first." },
-      { time: "Evening", status: "confirmed", text: "Back to the villa early. Have the cars packed before we head out for the day, because we leave at about 4:15 AM." }
+      { time: "Early", status: "confirmed", text: "Third ski day at Pico for Adam, Johnny, Kaya, Levi and Jess.", p: "pico" },
+      { time: "After skiing", status: "confirmed", text: "Return the last five sets of gear to Totem Pole Ski Shop in Ludlow. Anna and Lily's gear is already back. Leaving Pico by about 2:45 PM keeps the fireworks possible.", p: "totem" },
+      { status: "optional", text: "Lily and Anna Thursday: Simon Pearce in Windsor (glassblowing and outlet, listed 10 AM to 5 PM), then the cheese and preserves shop and SILO Distillery (listed 1 to 5 PM) at Artisans Park.", p: "artisanspark" },
+      { status: "optional", text: "Lily and Anna Thursday: a short walk in the Path of Life Garden, if the paths are packed down.", p: "pathoflife" },
+      { status: "optional", text: "Lily and Anna Thursday: photo stop at the Cornish-Windsor Covered Bridge.", p: "cornishbridge" },
+      { status: "optional", text: "Lily and Anna Thursday: Simon Pearce mill in Quechee, with glassblowers beside the waterfall.", p: "simonpearce" },
+      { status: "optional", text: "Lily and Anna Thursday: Vermont Antique Mall at Quechee Gorge Village, with the Cabot and alpaca shops under the same roof. Listed 10 AM to 5 PM.", p: "gorge" },
+      { status: "optional", text: "Lily and Anna Thursday: King Arthur Baking and Dan & Whit's General Store in Norwich, about 35 minutes. Base Camp Cafe in Hanover is five minutes farther for Nepalese momos.", p: "kingarthur" },
+      { time: "By 4:30 PM", status: "optional", text: "New Year's Eve at Killington's K-1 Lodge. Free. Groomer parade at 5:00 PM and fireworks right after. Back at the villa around 7:00." },
+      { time: "Evening", status: "confirmed", text: "Pack the cars tonight. We leave at about 4:15 AM.", p: "resort" }
     ] },
     { date: "2027-01-01", title: "Heading home", places: ["resort","budget"], eatNote: "Nothing near the villa is open at 4:15 AM. Pack breakfast and coffee the night before.",
     eat: [
@@ -374,7 +333,7 @@ const TRIP = {
     /* ---------- ski ---------- */
     { id: "pico", name: "Pico Mountain", type: "ski", area: "Mendon", src: "plan", drive: "50 to 55 min",
       address: "73 Alpine Drive, Mendon, VT 05701", wiki: "Pico Mountain", url: "https://www.picomountain.com/",
-      blurb: "Our three ski days: Mon Dec 28, Tue Dec 29, Wed Dec 30." },
+      blurb: "Our three ski days: Mon Dec 28, Wed Dec 30, Thu Dec 31." },
     { id: "totem", name: "Totem Pole Ski Shop", type: "ski", area: "Ludlow", src: "plan", drive: "about 35 min",
       address: "16.5 Pond Street, Ludlow, VT 05149", phone: "802-228-8447", wiki: "Ludlow (village), Vermont",
       hours: ["7:30 AM to 6:00 PM","8:00 AM to 6:00 PM","8:00 AM to 6:00 PM","8:00 AM to 6:00 PM","8:00 AM to 6:00 PM","8:00 AM to 10:00 PM","7:30 AM to 8:00 PM"],
@@ -682,7 +641,7 @@ const TRIP = {
     elevation_label: "summit, 3,967 ft",
     report: "https://picomountain.com/mountain-report",
     nws: "https://forecast.weather.gov/MapClick.php?lat=43.6614&lon=-72.8431",
-    ski_days: ["2026-12-28","2026-12-29","2026-12-30"]
+    ski_days: ["2026-12-28","2026-12-30","2026-12-31"]
   },
 
   links: [
