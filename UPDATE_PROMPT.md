@@ -1,3 +1,5 @@
+> The trip was finalized Dec 31, 2026. Do not re-run this prompt unless you want to replace the finished record.
+
 # Update prompt
 
 Paste this into the Vermont Ski Trip project with the new Wanderlog export attached.

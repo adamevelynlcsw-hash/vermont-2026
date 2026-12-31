@@ -28,7 +28,7 @@
 <script id="trip-data">
 const TRIP = {
   updated: "2026-12-31",
-  source: "Wanderlog export dated November 26, 2026, with flight, food-hour and arrival-day updates through December 28",
+  source: "family plan, finalized on New Year's Eve",
   start: "2026-12-26",
   end: "2027-01-01",
 
@@ -95,127 +95,20 @@ const TRIP = {
     mountain: "pico",
     days: "Mon Dec 28, Wed Dec 30, Thu Dec 31",
     facts: [
-      "Six of us have 3-day P-Days passes. They are tied to each person and cannot be swapped. Pick them up at Pico first thing Monday.",
-      "Johnny has his own military passes for the same three days, so all seven of us are set.",
-      "Aim for first chair. Eat lunch at about 11:00 AM or 1:30 PM to miss the rush.",
-      "Drive is about 50 to 55 minutes each way on US-4 through Woodstock.",
-      "Check newengland511.org the night before each ski day for road conditions."
+      "All seven of us skied Mon Dec 28.",
+      "Tue Dec 29 became a Woodstock day.",
+      "Back at Pico on Wed Dec 30.",
+      "Adam, Johnny, Kaya, Levi and Jess skied the last day, Thu Dec 31."
     ],
     rentals: [
-      "Everyone's gear is reserved at Totem Pole Ski Shop in Ludlow for three days.",
-      "Pick up Sun Dec 27 between 3:45 and 4:30 PM. Day-before pickup is free after 2:00 PM.",
-      "Anna and Lily's gear is already back. The rest goes back Thu Dec 31 after skiing."
+      "Picked up Sun Dec 27 at Totem Pole Ski Shop in Ludlow.",
+      "Anna and Lily's gear went back early. The rest goes back Thu Dec 31."
     ]
   },
 
-
-  dinners: {
-    repo: "adamevelynlcsw-hash/vermont-2026",
-    checked: "2026-11-27",
-    intro: "Options for the two dinners out and New Year's Eve, not reservations. Dinner hours were checked Nov 27, so call before counting on a night. New Year's Eve events were checked Dec 26, and the drive times are estimates.",
-    picks: [
-      { id: "windsor-station", name: "Windsor Station Restaurant & Barroom", short: "Windsor Station", town: "Windsor", drive: "About 15 min", top: true, tag: "Top pick for the free night",
-        why: "Scratch kitchen in a 1900 train depot. Pasta is made fresh every day.",
-        order: "Pasta alla Norma, chicken and vodka sauce, or baby back ribs for the meat crowd.",
-        open: "Sun 4-8, Wed-Sat 4-9. Closed Mon-Tue and Christmas Day.",
-        book: "Online through the booking link on its own site, or by phone or email (the host returns calls after 3 PM). Groups of 3 or more get a 2-hour table." },
-      { id: "sushi-yoshi", name: "Sushi Yoshi", short: "Sushi Yoshi", town: "Killington", drive: "A short detour off Rte 4 from Pico, about 50 min back to the villa", tag: "Ski-night pick",
-        why: "Japanese hibachi, sushi and tatami rooms, plus craft taps. On the way home from Pico.",
-        order: "Hibachi chicken or steak, or the Fire Dragon or Volcano chef's roll.",
-        open: "Daily 11:30-10. Closed Wednesday.",
-        book: "Phone only, and only for hibachi tables. At least half the party orders hibachi. Books up to 3 months out. 3% card fee." },
-      { id: "carpenter-main", name: "Carpenter & Main", short: "Carpenter & Main", town: "Norwich", drive: "About 35 min", tag: "Splurge night",
-        why: "Chef-driven bistro with fusion touches.",
-        order: "Thai crab cakes with spicy mango, or the miso-glazed salmon.",
-        open: "Wed-Sat 5-9. Sunday is takeout only.",
-        book: "Phone or email, and reservations are strongly recommended. 20% gratuity is added for 6 or more. Entrees $23-39." },
-      { id: "big-fattys", name: "Big Fatty's BBQ", short: "Big Fatty's BBQ", town: "White River Junction", drive: "About 25 min", tag: "Casual and cheap",
-        why: "Long-running local BBQ joint, casual and inexpensive.",
-        order: "Burnt ends, St. Louis ribs, or the Big Feed platter to share.",
-        open: "Wed-Sun 12-8.",
-        book: "No reservations posted. We could not confirm whether it is table or counter service." },
-      { id: "skunk-hollow", name: "Skunk Hollow Tavern", short: "Skunk Hollow Tavern", town: "Hartland Four Corners", drive: "About 15 min", tag: "Local hangout",
-        why: "Family-owned historic tavern and a true local hangout. The dining room is upstairs.",
-        order: "Chicken Carlos, or the satay of the day.",
-        open: "Wed-Sat from 5. Closed Sunday.",
-        book: "Phone only. It is small and walk-ins get turned away. Entrees $17-32." }
-    ],
-    nights: [
-      "Sat Dec 26: all five",
-      "Sun Dec 27: Windsor Station, Big Fatty's, Sushi Yoshi",
-      "Mon Dec 28 and Tue Dec 29: Sushi Yoshi only",
-      "Wed Dec 30: Windsor Station, Carpenter & Main, Big Fatty's, Skunk Hollow (Sushi Yoshi is closed)",
-      "Thu Dec 31: all five, but none has posted a New Year's Eve menu or hours"
-    ],
-    // nearest first; ticket: true moves an option into the lower group
-    nye: [
-      { id: "nye-harpoon", name: "Harpoon Brewery, Windsor", short: "Harpoon Brewery, Windsor", map: "Harpoon Riverbend Taps, 336 Ruth Carney Drive, Windsor VT", tag: "Closest", drive: "10 to 15 min",
-        what: "Live music 5 to 8 PM, with dinner, beer and holiday cocktails. Closes at 8:00 PM, so it is an early night before our 4:15 AM start. Under 21 is fine with a parent.",
-        cost: "No cover listed. Regular menu prices.",
-        status: "New Year's Eve hours posted: 11 AM to 8 PM.",
-        book: "Reserve for seven on OpenTable or call 802-674-5491." },
-      { id: "nye-close", name: "Keep it close", short: "Keep it close", map: "Windsor Station Windsor VT", tag: "Easy", drive: "About 15 min",
-        what: "A regular dinner at Windsor Station or Skunk Hollow, then a toast back at the resort.",
-        cost: "Regular menu prices.",
-        status: "Both are normally open Thursdays. New Year's Eve hours not confirmed.",
-        book: "Call early." },
-      { id: "nye-okemo", name: "Okemo kids' party, Ludlow", short: "Okemo party, Jackson Gore", map: "Roundhouse at Jackson Gore, 111 Jackson Gore Road, Ludlow VT", tag: "Aimed at kids", drive: "About 35 min",
-        what: "Games, crafts and music in the Roundhouse at Jackson Gore, 6 to 9 PM. No fireworks this year.",
-        cost: "No ticket listed.",
-        status: "Posted for Dec 31, 2026.",
-        book: "Nothing to book. Questions: 802-228-1400." },
-      { id: "nye-killington", name: "Killington New Year's Eve fireworks", short: "Killington NYE fireworks", map: "K-1 Lodge, 4563 Killington Rd, Killington VT", top: true, tag: "Top pick", drive: "About 55 min",
-        what: "Music from 2:30 PM, s'mores and cocoa from 4:00 while they last, groomer parade at 5:00, then fireworks. Arrive by 4:00 and eat early, because food may be limited after 5:00. Back at the villa around 7:00.",
-        cost: "Free.",
-        status: "Posted for Dec 31, 2026. The drive back is dark and over Sherburne Pass, so check the roads first.",
-        book: "No tickets. Check newengland511.org and Killington's page that morning." },
-      { id: "nye-richardsons", ticket: true, name: "Richardson's Tavern, Woodstock Inn", short: "Richardson's Tavern", map: "Richardson's Tavern Woodstock Inn Woodstock VT", tag: "Reservation required", drive: "About 25 min",
-        what: "Four-course prix fixe dinner. Seatings 5:30 to 9:30, adults only.",
-        cost: "$185++ per person, about $1,295 for 7 before tax, service and drinks. Wine pairing $90++.",
-        status: "Posted for Dec 31, 2026 when checked Nov 27. Availability not rechecked.",
-        book: "By the inn's holiday dining phone line or email." },
-      { id: "nye-claremont", ticket: true, name: "Claremont First Night, NH", short: "Claremont First Night", map: "Claremont Savings Bank Community Center, 152 South St, Claremont NH", tag: "Button required", drive: "25 to 30 min",
-        what: "Last year: bowling, mini golf, tubing and s'mores around town from 6 PM, with fireworks at Arrowhead at 10 PM.",
-        cost: "$1 button last year.",
-        status: "Not confirmed for 2026. Call before counting on it. The fireworks are late for our early start.",
-        book: "Community Center: 603-542-7019." },
-      { id: "nye-sawtooth", ticket: true, name: "Canopy at Sawtooth Kitchen, Hanover NH", short: "Sawtooth Kitchen show", map: "Sawtooth Kitchen Bar and Stage, Allen St, Hanover NH", tag: "Ticket required", drive: "About 35 min",
-        what: "Funk and jam band with a champagne toast at midnight. The music starts at 10 PM, which is late for our early start.",
-        cost: "$15 ahead, $20 at the door.",
-        status: "Posted for Dec 31, 2026. Expected to sell out.",
-        book: "Buy ahead. Questions: 603-643-5134." },
-      { id: "nye-whaleback", ticket: true, name: "Whaleback disco party, Enfield NH", short: "Whaleback NYE party", map: "Whaleback Mountain, 160 Whaleback Mountain Rd, Enfield NH", tag: "Backup, ticket likely", drive: "About 40 min",
-        what: "Party 7 to 10 PM at a small ski hill, with fireworks at 9 PM.",
-        cost: "This year's price not found. Last year was $50 with dinner.",
-        status: "Listed for Dec 31, 2026.",
-        book: "Call 603-448-5500 for price and tickets." },
-      { id: "nye-newlondon", ticket: true, name: "New Year's New London, NH", short: "New Year's New London", map: "Center for the Arts, 428 Main St, New London NH", tag: "Evening tickets", drive: "45 to 50 min",
-        what: "Town-wide celebration with ice skating, a community chili supper, salsa dancing and live music.",
-        cost: "Some daytime activities are free. Ticketed events start at 5 PM.",
-        status: "Posted for Dec 31, 2026.",
-        book: "See the schedule at centerfortheartsnh.org." }
-    ],
-    extras: [
-      "Cheaper than Richardson's: the Woodstock Inn's Red Rooster serves its regular menu 5-9:30 on New Year's Eve, all ages, with the bar open until 12:30.",
-      "Daytime bonus: the VINS Nature Center has live raptors and is open daily 10-4, so the group could go in the afternoon. Its Forest of Lights is sold out on New Year's Eve.",
-      "Watch list, nothing posted for 2026 yet: the Woolen Mill Comedy Club's New Year's Eve show and party in Bridgewater (8 PM to 1 AM in past years), the Quechee Inn's New Year's Eve dinner (sold as a two-night package), and Public House in Quechee (ran a special dinner in 2025)."
-    ]
-  },
 
   days: [
-    { date: "2026-12-26", title: "Arrival", places: ["budget","walmartwl","hannaford","puritan"], eatNote: "Do the big grocery run on the drive up. Brownsville Butcher & Pantry will likely be closed by the time we arrive, and it is closed Monday.",
-    eat: [
-      { id: "puritan", meal: "Lunch on the drive", note: "Off I-93 exit 9 South, about an hour north of Logan. Our sit-down lunch once we are out of Boston.", top: true },
-      { id: "backyard", meal: "Lunch backup", note: "Big brewpub south of Manchester, if the Puritan wait is long." },
-      { id: "hooksett", meal: "Stop on the drive", note: "The fast lunch, if the cars run late. Counter service just past Manchester on I-93 north." },
-      { id: "happydumpling", meal: "Easy dinner: takeout", note: "Beside the grocery stop. Order while the shoppers are inside, then reheat at the villa." },
-      { id: "cantores", meal: "Easy dinner: takeout", note: "Pizza by the same exit. Closes at 8:00 PM and can be slow, so phone the order in from the road." },
-      { id: "pizzachef", meal: "Easy dinner near the villa", note: "The late option. Phone it in from West Lebanon and pick up in Windsor." },
-      { id: "maple", meal: "Dinner at the resort", note: "No driving, but call from the road. Hours could not be confirmed for tonight, and seven walk-ins may wait." },
-      { id: "walmartwl", meal: "Our grocery stop", note: "Food and forgotten gear in one stop, 30 minutes before the villa. Price Chopper is in the same plaza." },
-      { id: "hannaford", meal: "Groceries on the drive", note: "Same exit, with a better full grocery selection than the Walmart." },
-      { id: "walmarthk", meal: "Groceries, early option", note: "A full Supercenter just off I-93, about an hour from Logan. Best for gear. Cold food would ride another 90 minutes." },
-    ],
+    { date: "2026-12-26", title: "Arrival", places: ["budget","walmartwl","hannaford","puritan"],
     items: [
       { time: "6:00 AM", status: "confirmed", text: "Orlando crew leaves MCO on AA 1706, connects in Philadelphia on AA 4370, lands in Boston at 11:41 AM." },
       { time: "7:37 AM", status: "confirmed", text: "Levi and Jess land in Boston on DL 473 from Seattle." },
@@ -227,85 +120,47 @@ const TRIP = {
       { time: "About 7:20 PM", status: "confirmed", text: "Check in at the resort. The front desk is staffed until 11:00 PM.", p: "resort" },
       { time: "Evening", status: "optional", text: "Takeout at the villa and an early night." }
     ] },
-    { date: "2026-12-27", title: "Raptors, covered bridges and ski rental pickup", places: ["vins","gorge","quecheebridge","taftsville","woodstockvillage","wfm","bcstore","pico","totem"],
+    { date: "2026-12-27", title: "Raptors, covered bridges and ski rental pickup", places: ["vins","gorge","quecheebridge","taftsville","wfm","longtrail","pico","totem"],
     route: [{"label": "Route 1: VINS, gorge, Quechee and Taftsville bridges", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Historic%20Taftsville%20Covered%20Bridge%2C%20Woodstock%2C%20VT&waypoints=VINS%20Nature%20Center%2C%20149%20Natures%20Way%2C%20Quechee%2C%20VT%2005059%7CQuechee%20Gorge%20Bridge%2C%20US-4%2C%20VT%7CHistoric%20Quechee%20Covered%20Bridge%2C%20Waterman%20Hill%20Rd%2C%20Quechee%2C%20VT"}, {"label": "Route 2: Woodstock, market, lunch, Pico", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Middle%20Covered%20Bridge%2C%20Mountain%20Ave%2C%20Woodstock%2C%20VT%7CWoodstock%20Farmers%27%20Market%2C%20979%20W%20Woodstock%20Rd%2C%20Woodstock%2C%20VT%7CBridgewater%20Corners%20Store%2C%205680%20US-4%2C%20Bridgewater%20Corners%2C%20VT%2005035"}, {"label": "Route 3: Pico to the ski shop", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Totem%20Pole%20Ski%20Shop%2C%2016.5%20Pond%20St%2C%20Ludlow%2C%20VT%2005149"}],
-    eatNote: "Stock up today. Brownsville Butcher & Pantry is closed tomorrow.",
-    eat: [
-      { id: "butcher", meal: "Breakfast and groceries", note: "Five minutes away and open from 7:00 AM. Eat, then buy Monday's cook-in supplies, since it is closed tomorrow." },
-      { id: "bcstore", meal: "Fast lunch on the route", note: "Fried chicken and potato wedges from an old country store, right where we turn south for Ludlow. Grab and go.", top: true },
-      { id: "wfm", meal: "Fastest lunch, plus groceries", note: "Sandwiches already made in the case. Also meat, cheese and bakery for villa dinners. Closed tomorrow." },
-      { id: "frazers", meal: "Breakfast or lunch", note: "Roadside diner on US-5 in Windsor." },
-      { id: "harpoon", meal: "Lunch", note: "Late lunch or an early dinner after the ski shop. Closes at 6:00 PM on Sundays." },
-      { id: "artisanspark", meal: "Cook-in shopping", note: "Cheese, spirits and preserves next to Harpoon." },
-      { id: "singletons", meal: "Groceries on the way", note: "On Route 131, the road we take to Ludlow. Smoked and marinated meats for the villa grill pan." },
-      { id: "outerlimits", meal: "After the rental pickup", note: "Five minutes from the ski shop on the way home." },
-      { id: "nonnos", meal: "Late lunch in Ludlow", note: "Around the corner from the ski shop and open all afternoon." },
-      { id: "loft", meal: "Late lunch in Ludlow", note: "Tavern on the Okemo access road." },
-      { id: "homestyle", meal: "Dinner in Ludlow", note: "Opens 4:00 PM, if the pickup runs long." },
-      { id: "windsorstation", meal: "Dinner", note: "Old train station in Windsor. Sunday kitchen closes at 8:00 PM." },
-      { id: "cman", meal: "Dinner", note: "Across the river in Claremont, in a restored mill. Sunday dinner from 4:00 PM." },
-      { id: "marketbasket", meal: "Groceries", note: "The cheap, big grocery run if Saturday's stop got skipped." },
-      { id: "maple", meal: "Dinner at the resort", note: "Zero driving." }
-    ],
     items: [
-      { time: "10:00 to 11:45 AM", status: "confirmed", text: "VINS Nature Center in Quechee. Tickets are bought for all seven. Leave the villa about 9:30. The live raptor show is listed for 11:00 AM.", p: "vins" },
-      { time: "About 11:50 AM", status: "optional", text: "Quechee Gorge: walk out on the bridge for the view.", p: "gorge" },
-      { time: "About 12:10 PM", status: "optional", text: "Quechee Covered Bridge photo stop.", p: "quecheebridge" },
-      { time: "About 12:20 PM", status: "optional", text: "Taftsville Covered Bridge photo stop.", p: "taftsville" },
-      { time: "About 12:35 PM", status: "optional", text: "Woodstock village and the Middle Covered Bridge.", p: "woodstockvillage" },
-      { time: "About 12:55 PM", status: "optional", text: "Woodstock Farmers' Market for villa dinner supplies.", p: "wfm" },
-      { time: "About 1:20 PM", status: "optional", text: "Fast lunch at Bridgewater Corners Store: fried chicken and potato wedges.", p: "bcstore" },
-      { time: "About 2:10 PM", status: "optional", text: "Pico: pick up our passes and look around. Everyone comes along, and Johnny brings his military ID. Ticket windows are listed open until 4:30 PM. Leave by 4:00.", p: "pico" },
-      { time: "3:45 to 4:30 PM", status: "confirmed", text: "Pick up the three-day ski rentals at Totem Pole Ski Shop in Ludlow. Open until 6:00 PM today.", p: "totem" }
+      { status: "confirmed", text: "VINS Nature Center in Quechee, for the raptors.", p: "vins" },
+      { status: "confirmed", text: "Quechee Gorge.", p: "gorge" },
+      { status: "confirmed", text: "Quechee Covered Bridge.", p: "quecheebridge" },
+      { status: "confirmed", text: "Taftsville Covered Bridge.", p: "taftsville" },
+      { status: "confirmed", text: "Woodstock Farmers' Market.", p: "wfm" },
+      { status: "confirmed", text: "Lunch at Long Trail Brewing.", p: "longtrail" },
+      { status: "confirmed", text: "Picked up our passes at Pico.", p: "pico" },
+      { status: "confirmed", text: "Picked up the ski rentals at Totem Pole Ski Shop in Ludlow.", p: "totem" }
     ] },
     { date: "2026-12-28", title: "Pico, ski day 1",
     photos: [{ src: "photos/dec28-1.jpg", alt: "Group selfie in falling snow at Pico" }, { src: "photos/dec28-2.jpg", alt: "Three of us beside frosted trees on the mountain" }, { src: "photos/dec28-3.jpg", alt: "Lined up with skis and snowboards" }, { src: "photos/dec28-4.jpg", alt: "Ready to ride, boards and skis in hand" }, { src: "photos/dec28-5.jpg", alt: "On skis on the beginner slope" }],
-    places: ["pico"], eatNote: "Dinner is set: lasagna at the villa, with dessert from Woodstock Farmers' Market. No need to pick a restaurant tonight.",
-    eat: [
-      { id: "bcstore", meal: "Breakfast on the drive", note: "On US-4 about 15 minutes before Pico. Breakfast sandwiches and coffee without leaving the route.", top: true },
-      { id: "sugarspice", meal: "Breakfast or lunch", note: "Five minutes past Pico. Best for anyone sitting out the morning, or a late breakfast after the pass pickup. Closes at 2:00 PM." },
-      { id: "longtrail", meal: "On the drive home", note: "Riverside brewpub right on US-4. Listed as open 12:00 to 6:00 PM, so go straight from the mountain." },
-      { id: "sante", meal: "Dinner on the drive home", note: "Woodstock village, about halfway home. Reserve for seven." },
-      { id: "publichouse", meal: "Dinner on the drive home", note: "Ten minutes off US-4 in Quechee." },
-      { id: "maple", meal: "Dinner at the resort", note: "The easy fallback, since the butcher is closed today." },
-      { id: "frazers", meal: "Dinner", note: "Diner in Windsor, open until 8:00 PM." }
-    ],
+    places: ["pico"],
     items: [
-      { time: "Early", status: "confirmed", text: "Drive to Pico Mountain, about 50 to 55 minutes on US-4 through Woodstock. Aim for first chair.", p: "pico" },
+      { time: "Early", status: "confirmed", text: "First ski day at Pico Mountain, all seven of us.", p: "pico" },
       { time: "On the way home", status: "confirmed", text: "Anna stopped at Woodstock Farmers' Market for dessert.", p: "wfm" },
       { time: "Evening", status: "confirmed", text: "Lasagna dinner at the villa, then dessert.", p: "resort" }
     ] },
     { date: "2026-12-29", title: "Woodstock day", places: ["woodstockvillage","ranchcamp"],
     items: [
-      { status: "confirmed", text: "Done: a day in Woodstock village instead of skiing.", p: "woodstockvillage" },
-      { time: "Lunch", status: "confirmed", text: "Done: lunch at Ranch Camp in Woodstock.", p: "ranchcamp" },
-      { time: "Evening", status: "confirmed", text: "Done: dinner at the villa.", p: "resort" }
+      { status: "confirmed", text: "A day in Woodstock village instead of skiing.", p: "woodstockvillage" },
+      { time: "Lunch", status: "confirmed", text: "Lunch at Ranch Camp in Woodstock.", p: "ranchcamp" },
+      { time: "Evening", status: "confirmed", text: "Dinner at the villa.", p: "resort" }
     ] },
     { date: "2026-12-30", title: "Pico, ski day 2",
+    photos: [{ src: "photos/dec30-1.jpg", alt: "Ice in the beard, a cold morning at Pico" }, { src: "photos/dec30-2.jpg", alt: "Laughing at the top of the lift" }, { src: "photos/dec30-3.jpg", alt: "Four of us at the top of the lift, thumbs up" }, { src: "photos/dec30-4.jpg", alt: "Four of us ready to head down" }, { src: "photos/dec30-5.jpg", alt: "Five of us at the base, snowy and smiling" }, { src: "photos/dec30-6.jpg", alt: "Riding the chairlift, three across" }, { src: "photos/dec30-7.jpg", alt: "Looking down the trail between frosted trees" }, { src: "photos/dec30-8.jpg", alt: "Carving down through the frosted trees" }, { src: "photos/dec30-9.jpg", alt: "Pausing above the valley" }, { src: "photos/dec30-10.jpg", alt: "Snowboard and skis heading down together" }, { src: "photos/dec30-11.jpg", alt: "Two snowboarders posing beside the lift line" }],
     route: [{"label": "Paved route to Pico (VT-44, VT-106, US-4)", "url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=485%20Hotel%20Rd%2C%20Brownsville%2C%20VT%2005037&destination=Pico%20Mountain%2C%2073%20Alpine%20Dr%2C%20Mendon%2C%20VT%2005701&waypoints=Kedron%20Valley%20Inn%2C%20South%20Woodstock%2C%20VT%7CWoodstock%20Inn%20%26%20Resort%2C%2014%20The%20Green%2C%20Woodstock%2C%20VT"}],
     places: ["pico"],
     items: [
-      { time: "Early", status: "confirmed", text: "Done: second ski day at Pico Mountain.", p: "pico" },
-      { time: "Evening", status: "confirmed", text: "Done: dinner at the villa.", p: "resort" }
+      { time: "Early", status: "confirmed", text: "Second ski day at Pico Mountain.", p: "pico" },
+      { time: "Evening", status: "confirmed", text: "Dinner at the villa.", p: "resort" }
     ] },
-    { date: "2026-12-31", title: "Last ski day, Anna and Lily's day out, and New Year's Eve", places: ["pico","totem","simonpearce","artisanspark","pathoflife","cornishbridge","gorge","kingarthur","harpoon","butcher"], eatNote: "Lunch ideas for Anna and Lily. Hours are the regular listings, not confirmed for New Year's Eve, so call before driving.",
-    eat: [
-      { id: "simonpearce", meal: "Lunch", note: "Table over the falls in Quechee. Order the Vermont cheddar soup. Call for a table.", top: true },
-      { id: "harpoon", meal: "Lunch", note: "Fifteen minutes from the villa. Burgers and brewery-only taps. Listed 11 AM to 8 PM." },
-      { id: "butcher", meal: "Lunch or a board for tonight", note: "Three minutes away. Roast beef sandwich or smoked wings, and cheese and charcuterie for the villa. Listed 7 AM to 7 PM." },
-      { id: "kingarthur", meal: "Lunch", note: "Sandwiches on house bread and a pastry. Cafe listed until 4:00 PM." }
-    ],
+    { date: "2026-12-31", title: "Last ski day and New Year's Eve at the villa", places: ["pico","totem"],
+    photos: [{ src: "photos/dec31-1.jpg", alt: "Selfie at the base on a sunny last ski day" }, { src: "photos/dec31-2.jpg", alt: "Two of us on the chairlift under blue sky" }, { src: "photos/dec31-3.jpg", alt: "View from the top, frosted trees and rolling hills" }, { src: "photos/dec31-4.jpg", alt: "Summit view with the lift and snowy evergreens" }, { src: "photos/dec31-5.jpg", alt: "Two tiny snowmen on a chair on the villa balcony" }],
     items: [
-      { time: "Early", status: "confirmed", text: "Third ski day at Pico for Adam, Johnny, Kaya, Levi and Jess.", p: "pico" },
-      { time: "After skiing", status: "confirmed", text: "Return the last five sets of gear to Totem Pole Ski Shop in Ludlow. Anna and Lily's gear is already back. Leaving Pico by about 2:45 PM keeps the fireworks possible.", p: "totem" },
-      { status: "optional", text: "Lily and Anna Thursday: Simon Pearce in Windsor (glassblowing and outlet, listed 10 AM to 5 PM), then the cheese and preserves shop and SILO Distillery (listed 1 to 5 PM) at Artisans Park.", p: "artisanspark" },
-      { status: "optional", text: "Lily and Anna Thursday: a short walk in the Path of Life Garden, if the paths are packed down.", p: "pathoflife" },
-      { status: "optional", text: "Lily and Anna Thursday: photo stop at the Cornish-Windsor Covered Bridge.", p: "cornishbridge" },
-      { status: "optional", text: "Lily and Anna Thursday: Simon Pearce mill in Quechee, with glassblowers beside the waterfall.", p: "simonpearce" },
-      { status: "optional", text: "Lily and Anna Thursday: Vermont Antique Mall at Quechee Gorge Village, with the Cabot and alpaca shops under the same roof. Listed 10 AM to 5 PM.", p: "gorge" },
-      { status: "optional", text: "Lily and Anna Thursday: King Arthur Baking and Dan & Whit's General Store in Norwich, about 35 minutes. Base Camp Cafe in Hanover is five minutes farther for Nepalese momos.", p: "kingarthur" },
-      { time: "By 4:30 PM", status: "optional", text: "New Year's Eve at Killington's K-1 Lodge. Free. Groomer parade at 5:00 PM and fireworks right after. Back at the villa around 7:00." },
-      { time: "Evening", status: "confirmed", text: "Pack the cars tonight. We leave at about 4:15 AM.", p: "resort" }
+      { status: "confirmed", text: "Third and last ski day at Pico for Adam, Johnny, Kaya, Levi and Jess, with sun and big views.", p: "pico" },
+      { status: "confirmed", text: "Anna and Lily took the day off from skiing." },
+      { time: "After skiing", status: "confirmed", text: "Rental gear goes back to Totem Pole Ski Shop in Ludlow.", p: "totem" },
+      { time: "Evening", status: "confirmed", text: "New Year's Eve dinner in at the villa. Pack the cars tonight, because we leave at about 4:15 AM.", p: "resort" }
     ] },
     { date: "2027-01-01", title: "Heading home", places: ["resort","budget"], eatNote: "Nothing near the villa is open at 4:15 AM. Pack breakfast and coffee the night before.",
     eat: [
@@ -627,15 +482,6 @@ const TRIP = {
   ],
 
   snow: {
-    /* optional second-opinion block: set until (last date shown) and clear when stale */
-    outlook: {
-      until: "2026-12-30", checked: "Pico's own report for the summit (3,967 ft) and base (2,000 ft), posted Wed Dec 30, 5:26 to 5:55 AM. The National Weather Service mountain forecast could not be opened this morning.",
-      alert: "Icing is delaying the Summit Express Quad this morning. Weather advisories and roads not confirmed, so check newengland511.org.",
-      days: [
-        { day: "Wed Dec 30", app: "not rechecked today", nws: "Weather Service not rechecked today; Pico expects up to 1 in this morning", temp: "low 20s base, mid-teens summit", note: "From Pico's report: light snow showers possible all day. Wind about 15 mph at the summit and 10 mph at the base." }
-      ],
-      take: "Cold, with lighter wind than yesterday and 12 in of snow in the past 48 hours. Leave Pico by about 4:00 PM for the gear return."
-    },
     name: "Pico Mountain",
     lat: 43.6614, lon: -72.8431, elevation_m: 1209,
     elevation_label: "summit, 3,967 ft",
@@ -856,7 +702,6 @@ details.nights summary{cursor:pointer;font-weight:600;color:var(--spruce)}
       <button role="tab" data-tab="days" aria-selected="false">Day by day</button>
       <button role="tab" data-tab="travel" aria-selected="false">Flights and cars</button>
       <button role="tab" data-tab="ski" aria-selected="false">Skiing</button>
-      <button role="tab" data-tab="dinners" aria-selected="false">Dinners and NYE</button>
       <button role="tab" data-tab="explore" aria-selected="false">Things to do and eat</button>
     </div>
     <form class="search" role="search" onsubmit="return false">
@@ -871,7 +716,6 @@ details.nights summary{cursor:pointer;font-weight:600;color:var(--spruce)}
   <section id="days" hidden></section>
   <section id="travel" hidden></section>
   <section id="ski" hidden></section>
-  <section id="dinners" hidden></section>
   <section id="explore" hidden></section>
   <section id="results" hidden aria-live="polite"></section>
 </main>
@@ -926,11 +770,10 @@ function renderHome(){
   const daysTo=Math.round((start-now)/864e5);
   let lead;
   if(now<start) lead=`<div class="count">${daysTo}</div><p style="margin:0"><b>${daysTo===1?"day":"days"} until we meet in Boston.</b> Cars are ready at 2:00 PM on Saturday Dec 26.</p>`;
-  else if(now>end) lead=`<p style="margin:0"><b>That's a wrap.</b> The plan stays here if you want to look back.</p>`;
+  else if(now>end) lead=`<p style="margin:0"><b>That's a wrap.</b> The week and our photos stay here if you want to look back.</p>`;
   else { const day=TRIP.days.find(d=>d.date===t); lead=`<p class="small" style="margin:0">Today</p><h3 style="margin:0 0 6px">${esc(nice(t))}: ${esc(day?day.title:"")}</h3><button class="linkbtn" data-go="days:day-${t}">See today's plan</button>`; }
   const L=TRIP.lodging;
   $("#home").innerHTML=`
-    ${snowBox()}
     <div class="grid2">
       <div class="panel">${lead}</div>
       <div class="panel"><h3>Where we're staying</h3>
@@ -959,7 +802,7 @@ function renderHome(){
 /* ---------- days ---------- */
 function renderDays(){
   const t=todayStr();
-  $("#days").innerHTML=`<h2>Day by day</h2><p class="lede">Times are Eastern. Tap a place name for its address, hours and directions. Each day has a Where to eat list you can filter by town.</p>
+  $("#days").innerHTML=`<h2>Day by day</h2><p class="lede">Times are Eastern. Tap a place name for its address, hours and directions.</p>
     <ul class="legend" style="margin:0 0 16px"><li>${mk("confirmed")} Confirmed</li><li>${mk("optional")} Optional</li><li>${mk("backup")} Backup or weather call</li></ul>`+
   TRIP.days.map(d=>{
     const hrs=(d.places||[]).map(id=>P[id]).filter(p=>p&&p.hours).map(p=>{const h=hoursOn(p,d.date);return `<div><button class="linkbtn" data-go="explore:place-${p.id}">${esc(p.name)}</button><span class="${isClosed(h)?"closed":""}">${esc(h)}</span></div>`;}).join("");
@@ -969,7 +812,6 @@ function renderDays(){
       <ul class="items">${d.items.map(i=>`<li>${mk(i.status)}<div>${i.time?`<span class="when">${esc(i.time)}</span>`:""}${esc(i.text)}${i.p&&P[i.p]?` <button class="linkbtn" data-go="explore:place-${i.p}">${esc(P[i.p].type==="travel"||P[i.p].type==="stay"?"Address and directions":"Details")}</button>`:""}${i.warn?`<span class="warn"><b>Heads up.</b> ${esc(i.warn)}</span>`:""}</div></li>`).join("")}</ul>
       ${d.photos?`<div class="dayphotos">${d.photos.map(x=>`<a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"></a>`).join("")}</div>`:""}
       ${eatBlock(d,t)}
-      ${hrs?`<div class="dayhours"><b>Listed hours this ${DOW[d0(d.date).getDay()]}</b>${hrs}</div>`:""}
     </article>`;}).join("");
 }
 
@@ -1022,110 +864,15 @@ function renderTravel(){
 /* ---------- ski ---------- */
 function renderSki(){
   const S=TRIP.ski, pico=P[S.mountain], totem=P.totem;
-  const opts=TRIP.places.filter(p=>p.type==="ski"&&p.id!=="pico"&&p.id!=="totem");
   $("#ski").innerHTML=`<h2>Skiing</h2><p class="lede">Three days at Pico Mountain: ${esc(S.days)}.</p>
-    ${snowBox()}
     <div class="grid2">
       <div class="panel"><h3>${esc(pico.name)}</h3><p style="margin:0 0 8px">${esc(pico.address)}<br><a href="${mapUrl(pico)}" target="_blank" rel="noopener">Directions</a> &nbsp; <a href="${esc(pico.url)}" target="_blank" rel="noopener">Pico website</a></p>
         <ul class="plain">${S.facts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="panel"><h3>Rental gear</h3><p style="margin:0 0 8px"><b>${esc(totem.name)}</b><br>${esc(totem.address)}<br><a href="${mapUrl(totem)}" target="_blank" rel="noopener">Directions</a> &nbsp; <a href="tel:${totem.phone.replace(/\D/g,"")}">${esc(totem.phone)}</a></p>
         <ul class="plain">${S.rentals.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>
-    <h3>Extra and backup ski options</h3><p class="lede">None of these are booked.</p>
-    <div class="cards">${opts.map(card).join("")}</div>`;
+`;
 }
-
-/* ---------- dinners and New Year's Eve ---------- */
-const DN = TRIP.dinners;
-const PK_KEY = "vt26-dinner-picks";
-let PICKS = { dinners: [], nye: "", who: "" };
-try{ const sv = JSON.parse(localStorage.getItem(PK_KEY)||"null"); if(sv && Array.isArray(sv.dinners)) PICKS = Object.assign(PICKS, sv); }catch(e){}
-if(PICKS.nye && !DN.nye.some(x=>x.id===PICKS.nye)) PICKS.nye="";
-function storePicks(){ try{ localStorage.setItem(PK_KEY, JSON.stringify(PICKS)); }catch(e){} }
-const dnById = id => DN.picks.concat(DN.nye).find(x=>x.id===id);
-const dnName = id => { const x=dnById(id); return x ? x.short : id; };
-const lookDn = x => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.map||((x.short||x.name)+" "+(x.town||"Woodstock VT")));
-function picksText(){
-  const who=(PICKS.who||"").trim()||"a traveler";
-  const out=["Dinner picks from "+who,
-    "Dinners out: "+(PICKS.dinners.length?PICKS.dinners.map(dnName).join("; "):"none picked"),
-    "New Year's Eve: "+(PICKS.nye?dnName(PICKS.nye):"none picked"),
-    "Ids: "+(PICKS.dinners.concat(PICKS.nye?[PICKS.nye]:[]).join(", ")||"none"),
-    "",
-    "Sent from the Vermont ski week site. Adam syncs these into the trip project."];
-  return out.join("\n");
-}
-function issueUrl(){
-  const who=(PICKS.who||"").trim()||"a traveler";
-  return "https://github.com/"+DN.repo+"/issues/new?labels="+encodeURIComponent("dinner-picks")+"&title="+encodeURIComponent("Dinner picks: "+who)+"&body="+encodeURIComponent(picksText());
-}
-function picksBox(){
-  return `<div class="picks-box" role="region" aria-label="Our dinner picks"><h3>Our dinner picks</h3>
-    <div class="picks-list"></div>
-    <div class="picks-row"><input class="pk-who" type="text" maxlength="30" placeholder="Your first name" aria-label="Your first name" autocomplete="given-name">
-      <a class="btn pk-save" target="_blank" rel="noopener" aria-disabled="true" role="button">Save to project</a>
-      <button type="button" class="btn alt pk-copy">Copy picks</button></div>
-    <p class="picknote">Save to project opens a note on GitHub with your picks. Tap Submit there and Adam syncs it into the trip project. Your picks stay on this phone either way.</p></div>`;
-}
-function paintPicks(){
-  document.querySelectorAll(".pick").forEach(b=>{
-    const id=b.dataset.pick, on=b.dataset.kind==="nye"?PICKS.nye===id:PICKS.dinners.includes(id);
-    b.setAttribute("aria-pressed",String(on));
-    b.textContent=on?"In our picks":(b.dataset.kind==="nye"?"Pick for New Year's Eve":"Add to our picks");
-  });
-  const any=PICKS.dinners.length||PICKS.nye;
-  document.querySelectorAll(".picks-box").forEach(box=>{
-    box.querySelector(".picks-list").innerHTML=any
-      ? `<ul>${PICKS.dinners.map(id=>`<li>${esc(dnName(id))}</li>`).join("")}${PICKS.nye?`<li><b>New Year's Eve:</b> ${esc(dnName(PICKS.nye))}</li>`:""}</ul>`
-      : `<p class="none">Nothing picked yet. Tap Add to our picks on any dinner below.</p>`;
-    const who=box.querySelector(".pk-who"); if(document.activeElement!==who) who.value=PICKS.who||"";
-    const sv=box.querySelector(".pk-save");
-    if(any){ sv.href=issueUrl(); sv.setAttribute("aria-disabled","false"); } else { sv.removeAttribute("href"); sv.setAttribute("aria-disabled","true"); }
-  });
-}
-function dinnerCard(x,kind){
-  const nye=kind==="nye";
-  return `<article class="card" id="dn-${x.id}"><div class="ph none"></div><div class="in">
-    <div class="tags">${x.top?'<span class="tag top">Top pick</span>':""}${x.tag&&!x.top?`<span class="tag">${esc(x.tag)}</span>`:""}${x.town?`<span class="tag">${esc(x.town)}</span>`:""}<span class="tag">${esc(x.drive)}</span></div>
-    <h4>${esc(x.name)}</h4>
-    ${nye?`<p>${esc(x.what)}</p><p><b>Cost:</b> ${esc(x.cost)}</p><p><b>Status:</b> ${esc(x.status)}</p><p><b>How to book:</b> ${esc(x.book)}</p>`
-         :`<p>${esc(x.why)}</p><p class="order"><b>Order:</b> ${esc(x.order)}</p><p><b>Open:</b> ${esc(x.open)}</p><p><b>How to book:</b> ${esc(x.book)}</p>`}
-    <button type="button" class="chip pick" data-pick="${x.id}" data-kind="${kind}" aria-pressed="false">Add to our picks</button>
-    <div class="acts">${x.town?`<a href="${lookDn(x)}" target="_blank" rel="noopener">Directions and menu</a>`:`<a href="${lookDn(x)}" target="_blank" rel="noopener">Look it up</a>`}</div></div></article>`;
-}
-function renderDinners(){
-  $("#dinners").innerHTML=`<h2>Dinners and New Year's Eve</h2><p class="lede">${esc(DN.intro)}</p>
-    ${picksBox()}
-    <h3>Dinners out: ${DN.picks.length} picks</h3>
-    <details class="nights"><summary>Which nights work</summary><ul class="plain">${DN.nights.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>
-    <div class="cards">${DN.picks.map(x=>dinnerCard(x,"dinner")).join("")}</div>
-    <h3 id="nye">New Year's Eve, Thu Dec 31: ${DN.nye.length} options</h3>
-    <p class="dn-extra"><b>No ticket needed, nearest first</b></p>
-    <div class="cards">${DN.nye.filter(x=>!x.ticket).map(x=>dinnerCard(x,"nye")).join("")}</div>
-    <p class="dn-extra"><b>Ticket, button or reservation required, nearest first</b></p>
-    <div class="cards">${DN.nye.filter(x=>x.ticket).map(x=>dinnerCard(x,"nye")).join("")}</div>
-    <h3>Also worth knowing</h3>${DN.extras.map(t=>`<p class="dn-extra">${esc(t)}</p>`).join("")}
-    ${picksBox()}`;
-  paintPicks();
-}
-document.addEventListener("click",e=>{
-  const b=e.target.closest(".pick");
-  if(b){ const id=b.dataset.pick;
-    if(b.dataset.kind==="nye") PICKS.nye = PICKS.nye===id ? "" : id;
-    else PICKS.dinners = PICKS.dinners.includes(id) ? PICKS.dinners.filter(x=>x!==id) : PICKS.dinners.concat(id);
-    storePicks(); paintPicks(); return; }
-  const c=e.target.closest(".pk-copy");
-  if(c){ const t=picksText(), done=()=>{ c.textContent="Copied"; setTimeout(()=>{c.textContent="Copy picks";},1800); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{}); }
-    else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(x){} ta.remove(); } }
-});
-document.addEventListener("input",e=>{
-  if(!e.target.classList.contains("pk-who")) return;
-  PICKS.who=e.target.value; storePicks();
-  document.querySelectorAll(".pk-who").forEach(i=>{ if(i!==e.target) i.value=PICKS.who; });
-  const any=PICKS.dinners.length||PICKS.nye;
-  document.querySelectorAll(".pk-save").forEach(a=>{ if(any) a.href=issueUrl(); });
-});
 
 /* ---------- explore ---------- */
 const state={type:"all",src:"all",area:"all",day:""};
@@ -1178,8 +925,6 @@ function buildIndex(){
   INDEX.push({kind:"Rental cars",cls:"plan",title:TRIP.cars.company,sub:"Pick up "+TRIP.cars.pickup+". Return "+TRIP.cars.dropoff+".",text:["rental car cars suv pickup truck budget",TRIP.cars.address,TRIP.cars.vehicles.join(" "),TRIP.cars.drive].join(" "),go:"travel"});
   INDEX.push({kind:"Skiing",cls:"plan",title:"Ski plan, passes and rental gear",sub:TRIP.ski.days,text:["ski skiing snowboard lift ticket tickets pass passes rental rentals gear helmet",TRIP.ski.facts.join(" "),TRIP.ski.rentals.join(" ")].join(" "),go:"ski"});
   INDEX.push({kind:"Villa",cls:"plan",title:TRIP.lodging.name,sub:TRIP.lodging.address,text:["hotel villa resort lodging stay check in check out pool kitchen",TRIP.lodging.details.join(" "),TRIP.lodging.checkin,TRIP.lodging.checkout].join(" "),go:"travel:stay"});
-  DN.picks.forEach(x=>INDEX.push({kind:"Dinner idea",cls:"extra",title:x.name,sub:[x.town,x.drive].join(", "),text:[x.name,x.town,x.why,x.order,x.open,x.book,"dinner restaurant eat out"].join(" "),go:"dinners:dn-"+x.id}));
-  DN.nye.forEach(x=>INDEX.push({kind:"New Year's Eve idea",cls:"extra",title:x.name,sub:x.drive,text:[x.name,x.what,x.cost,x.status,x.book,"new years eve nye dinner fireworks"].join(" "),go:"dinners:dn-"+x.id}));
   INDEX.forEach(e=>{e.hay=e.text.toLowerCase();e.t=e.title.toLowerCase();});
 }
 function runSearch(){
@@ -1301,9 +1046,9 @@ async function loadSnow(){
 (function(){ const h=$(".hero"); for(let i=0;i<14;i++){ const f=document.createElement("span"); f.className="flake"; f.style.left=(Math.random()*100)+"%"; f.style.animationDuration=(6+Math.random()*7)+"s"; f.style.animationDelay=(-Math.random()*10)+"s"; h.appendChild(f);} })();
 
 /* ---------- go ---------- */
-renderHome(); renderDays(); renderTravel(); renderSki(); renderDinners(); renderExplore(); buildIndex();
-$("#foot").textContent="Plan last updated "+nice(TRIP.updated)+", "+d0(TRIP.updated).getFullYear()+", from the "+TRIP.source+". The live plan is in Wanderlog; this page is the easy-to-read copy. Dinner options checked "+nice(DN.checked)+".";
-loadPhotos(); loadSnow();
+renderHome(); renderDays(); renderTravel(); renderSki(); renderExplore(); buildIndex();
+$("#foot").textContent="Plan last updated "+nice(TRIP.updated)+", "+d0(TRIP.updated).getFullYear()+", from the "+TRIP.source+".";
+loadPhotos();
 window.__TRIP_TEST__={INDEX,runSearch,show,state,renderExplore,hoursOn,eatBlock};
 })();
 </script>
