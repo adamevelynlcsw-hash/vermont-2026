@@ -58,7 +58,7 @@ const TRIP = {
         { code: "AA 724", track: "AAL724", from: "Boston (BOS)", dep: "9:00 AM", to: "Orlando (MCO)", arr: "12:22 PM" }
       ] },
     { group: "Seattle crew", who: "Levi, Jess", dir: "Going home", date: "2027-01-01",
-      note: "Long wait at Logan after the cars go back at 7:00 AM.",
+      note: "Levi returns the pickup at Logan by 2:00 PM, before this flight.",
       legs: [
         { code: "DL 797", track: "DAL797", from: "Boston (BOS)", dep: "6:35 PM Eastern", to: "Seattle (SEA)", arr: "10:05 PM Pacific" }
       ] }
@@ -69,7 +69,7 @@ const TRIP = {
     address: "15 Transportation Way, Boston, MA 02128",
     phone: "617-568-6601",
     pickup: "Sat Dec 26, 2:00 PM",
-    dropoff: "Fri Jan 1, 7:00 AM",
+    dropoff: "Fri Jan 1: SUV by 7:00 AM, pickup by 2:00 PM (Levi)",
     vehicles: ["Standard Elite SUV", "Fullsize pickup, 4WD (ski gear rides in the bed)"],
     drivers: "Levi gets added at the counter. Each vehicle includes one free additional driver, so add him to both. He has to be there with his license.",
     drive: "Boston to Brownsville is about 130 miles, 2 hr 15 min to 2 hr 45 min in good conditions."
@@ -168,11 +168,11 @@ const TRIP = {
       { id: "santarpios", meal: "Lunch by Logan", note: "For Levi and Jess's long wait. New Year's Day hours are not posted, so call first." }
     ],
     items: [
-      { time: "About 4:15 AM", status: "confirmed", text: "Check out and leave Brownsville.", p: "resort" },
-      { time: "7:00 AM", status: "confirmed", text: "Both rental cars are due back at Budget, Boston Logan.", p: "budget" },
+      { time: "About 4:15 AM", status: "confirmed", text: "Orlando crew leaves Brownsville in the SUV.", p: "resort" },
+      { time: "By 7:00 AM", status: "confirmed", text: "The SUV is due back at Budget, Boston Logan.", p: "budget" },
       { time: "9:00 AM", status: "confirmed", text: "Orlando crew flies AA 724, landing in Orlando at 12:22 PM." },
+      { time: "By 2:00 PM", status: "confirmed", text: "Levi returns the pickup to Budget, Boston Logan. Villa checkout is by 10:00 AM.", p: "budget" },
       { time: "6:35 PM", status: "confirmed", text: "Levi and Jess fly DL 797, landing in Seattle at 10:05 PM Pacific." },
-      { status: "optional", text: "No side trips today. Brownsville Butcher & Pantry does not open until 7:00 AM, after we have left.", p: "butcher" }
     ] }
   ],
 
@@ -183,7 +183,7 @@ const TRIP = {
       blurb: "Home base for the week. Kitchen, arcade, fire pit. The pools are closed for renovation." },
     { id: "budget", name: "Budget Car Rental, Boston Logan", type: "travel", area: "Boston", src: "plan",
       address: "15 Transportation Way, Boston, MA 02128", phone: "617-568-6601",
-      blurb: "Pickup Sat Dec 26 at 2:00 PM. Return Fri Jan 1 by 7:00 AM." },
+      blurb: "Pickup Sat Dec 26 at 2:00 PM. Return Fri Jan 1: SUV by 7:00 AM, pickup by 2:00 PM." },
 
     /* ---------- ski ---------- */
     { id: "pico", name: "Pico Mountain", type: "ski", area: "Mendon", src: "plan", drive: "50 to 55 min",
